@@ -71,7 +71,28 @@ if ($status_filter === 'approved') {
     $query .= " AND (f.status = 'rejected' OR (f.status = 'pending' AND f.resubmit_count > 0))";
 }
 
-$query .= " ORDER BY f.created_at DESC";
+// --- Pagination Logic ---
+$countQuery = "SELECT COUNT(*) FROM forms f WHERE f.center_id = ? AND f.is_archived = 0";
+$countParams = [$center_id];
+if (!empty($mandal_filter)) { $countQuery .= " AND f.mandal_name = ?"; $countParams[] = $mandal_filter; }
+if (!empty($standard_filter)) { $countQuery .= " AND f.standard = ?"; $countParams[] = $standard_filter; }
+if ($status_filter === 'approved') { $countQuery .= " AND f.status = 'approved'"; }
+elseif ($status_filter === 'pending') { $countQuery .= " AND f.status = 'pending'"; }
+elseif ($status_filter === 'rejected') { $countQuery .= " AND (f.status = 'rejected' OR (f.status = 'pending' AND f.resubmit_count > 0))"; }
+
+$countStmt = $pdo->prepare($countQuery);
+$countStmt->execute($countParams);
+$total_records_filtered = $countStmt->fetchColumn();
+
+$limit = 50;
+$total_pages = ceil($total_records_filtered / $limit);
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) $page = 1;
+if ($page > $total_pages && $total_pages > 0) $page = $total_pages;
+$offset = ($page - 1) * $limit;
+// ------------------------
+
+$query .= " ORDER BY f.created_at DESC LIMIT $limit OFFSET $offset";
 $stmt = $pdo->prepare($query);
 $stmt->execute($params);
 $records = $stmt->fetchAll();
@@ -595,6 +616,46 @@ $records = $stmt->fetchAll();
                             </tbody>
                         </table>
                     </div>
+                    
+                    <!-- Pagination Controls -->
+                    <?php if (isset($total_pages) && $total_pages > 1): ?>
+                    <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 1rem;">
+                        <span style="color: #64748b; font-size: 0.9rem; font-weight: 500;">
+                            Showing <?php echo $offset + 1; ?> to <?php echo min($offset + $limit, $total_records_filtered); ?> of <?php echo $total_records_filtered; ?> entries
+                        </span>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <?php 
+                            $qs = $_GET;
+                            unset($qs['page']);
+                            $base_url = '?' . http_build_query($qs) . (!empty($qs) ? '&' : '');
+                            
+                            // Prev Button
+                            if ($page > 1) {
+                                echo '<a href="' . $base_url . 'page=' . ($page - 1) . '" class="btn" style="background: #f1f5f9; color: #475569; padding: 6px 12px; border-radius: 8px; font-weight: 600; text-decoration: none;">&laquo; Prev</a>';
+                            }
+                            
+                            // Page Numbers
+                            $start_page = max(1, $page - 2);
+                            $end_page = min($total_pages, $page + 2);
+                            
+                            if ($start_page > 1) echo '<span style="padding: 6px; color: #94a3b8;">...</span>';
+                            
+                            for ($i = $start_page; $i <= $end_page; $i++) {
+                                $active = $i === $page ? 'background: var(--primary); color: white;' : 'background: #f1f5f9; color: #475569;';
+                                echo '<a href="' . $base_url . 'page=' . $i . '" class="btn" style="' . $active . ' padding: 6px 12px; border-radius: 8px; font-weight: 600; text-decoration: none;">' . $i . '</a>';
+                            }
+                            
+                            if ($end_page < $total_pages) echo '<span style="padding: 6px; color: #94a3b8;">...</span>';
+                            
+                            // Next Button
+                            if ($page < $total_pages) {
+                                echo '<a href="' . $base_url . 'page=' . ($page + 1) . '" class="btn" style="background: #f1f5f9; color: #475569; padding: 6px 12px; border-radius: 8px; font-weight: 600; text-decoration: none;">Next &raquo;</a>';
+                            }
+                            ?>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+
                 </div>
             <?php endif; ?>
         </div>
