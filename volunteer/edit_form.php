@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_POST['sabha_type'],
             $_POST['standard'],
             $_POST['school_name'],
-            $_POST['percentage'] ?? '',
+            str_replace('%', '', trim($_POST['percentage'] ?? '')),
             $_POST['grade'] ?? '',
             $_POST['rank'] ?? '',
             $_POST['mother_dob'] ?: null,
