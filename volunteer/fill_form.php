@@ -183,17 +183,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <p style="font-weight: 600; margin: 5px 0; font-size: 1.2rem;"><?php echo h($display_center_name); ?></p>
                         <h3 style="margin: 10px 0 0; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; display: inline-block; padding: 5px 20px; border-radius: 10px;">Inam Vitran Form-2026</h3>
                     </div>
-
-                    <!-- Office Use Table -->
-                    <div class="office-use">
-                        <table>
-                            <tr><td colspan="2" class="office-header">FOR MANDIR USE</td></tr>
-                            <tr><td>Passed Std:</td><td><input type="text" name="passed_std" style="border:none; text-align:center; width:100%; font-size:0.75rem;"></td></tr>
-                            <tr><td>Percentage:</td><td><input type="text" name="percentage" style="border:none; text-align:center; width:100%; font-size:0.75rem;"></td></tr>
-                            <tr><td>Grade:</td><td><input type="text" name="grade" style="border:none; text-align:center; width:100%; font-size:0.75rem;"></td></tr>
-                            <tr><td>Rank:</td><td><input type="text" name="rank" style="border:none; text-align:center; width:100%; font-size:0.75rem;"></td></tr>
-                        </table>
-                    </div>
                 </div>
 
                 <div class="sabha-selection">
@@ -306,6 +295,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td>
                             <div class="field-label">School / College Name:</div>
                             <input type="text" name="school_name" style="border-bottom: 1px solid #000;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="field-num">(6)</td>
+                        <td colspan="2">
+                            <div style="display: flex; gap: 15px;">
+                                <div style="flex: 1;">
+                                    <div class="field-label">Percentage (%):</div>
+                                    <input type="text" name="percentage" style="border-bottom: 1px solid #000;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="field-label">Grade:</div>
+                                    <input type="text" name="grade" style="border-bottom: 1px solid #000;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="field-label">Rank:</div>
+                                    <input type="text" name="rank" style="border-bottom: 1px solid #000;">
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 </table>

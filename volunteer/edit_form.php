@@ -173,15 +173,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <p><?php echo h($display_center_name); ?></p>
                         <h3>Inam Vitran Form-2026</h3>
                     </div>
-                    <div class="office-use">
-                        <table>
-                            <tr><td colspan="2" class="office-header">FOR MANDIR USE</td></tr>
-                            <tr><td>Passed Std:</td><td><input type="text" name="passed_std" value="<?php echo h($form['standard']); ?>" style="border:none; text-align:center; width:100%;"></td></tr>
-                            <tr><td>Percentage:</td><td><input type="text" name="percentage" value="<?php echo h($form['percentage']); ?>" style="border:none; text-align:center; width:100%;"></td></tr>
-                            <tr><td>Grade:</td><td><input type="text" name="grade" value="<?php echo h($form['grade']); ?>" style="border:none; text-align:center; width:100%;"></td></tr>
-                            <tr><td>Rank:</td><td><input type="text" name="rank" value="<?php echo h($form['rank']); ?>" style="border:none; text-align:center; width:100%;"></td></tr>
-                        </table>
-                    </div>
                 </div>
 
                 <div class="sabha-selection">
@@ -291,6 +282,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td>
                             <div class="field-label">School / College Name:</div>
                             <input type="text" name="school_name" value="<?php echo h($form['school_name']); ?>" style="border-bottom: 1px solid #000;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="field-num">(7)</td>
+                        <td colspan="2">
+                            <div style="display: flex; gap: 15px;">
+                                <div style="flex: 1;">
+                                    <div class="field-label">Percentage (%):</div>
+                                    <input type="text" name="percentage" value="<?php echo h($form['percentage']); ?>" style="border-bottom: 1px solid #000;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="field-label">Grade:</div>
+                                    <input type="text" name="grade" value="<?php echo h($form['grade']); ?>" style="border-bottom: 1px solid #000;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="field-label">Rank:</div>
+                                    <input type="text" name="rank" value="<?php echo h($form['rank']); ?>" style="border-bottom: 1px solid #000;">
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 </table>
