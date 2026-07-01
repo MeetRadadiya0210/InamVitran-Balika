@@ -57,10 +57,10 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                             <tr>
                                 <th>Mandal Name</th>
                                 <th>Volunteer Name</th>
-                                <th>Balak Name</th>
+                                <th>Balika Name</th>
                                 <th>Mother Name</th>
                                 <th>Father Name</th>
-                                <th>Balak ID</th>
+                                <th>Balika ID</th>
                                 <th>Mother ID</th>
                                 <th>Father ID</th>
                                 <th>Status</th>
@@ -109,7 +109,7 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     </div>
 
                     <div class="form-group" style="margin-top: 15px;">
-                        <label>Balak Name *</label>
+                        <label>Balika Name *</label>
                         <input type="text" id="child_name" name="child_name" required>
                     </div>
 
@@ -126,7 +126,7 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     
                     <div class="form-grid" style="margin-top: 15px;">
                         <div class="form-group">
-                            <label>Balak Member ID</label>
+                            <label>Balika Member ID</label>
                             <input type="text" id="child_smvs_id" name="child_smvs_id">
                         </div>
                         <div class="form-group">

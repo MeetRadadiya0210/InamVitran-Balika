@@ -5,7 +5,7 @@ require_once '../includes/functions.php';
 checkAuth(['volunteer']);
 
 // Fetch forms submitted by this volunteer
-$stmt = $pdo->prepare("SELECT * FROM forms WHERE volunteer_id = ? ORDER BY created_at DESC");
+$stmt = $pdo->prepare("SELECT * FROM forms WHERE volunteer_id = ? AND is_archived = 0 ORDER BY created_at DESC");
 $stmt->execute([$_SESSION['user_id']]);
 $forms = $stmt->fetchAll();
 
@@ -100,7 +100,7 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
                 <div class="msg-alert msg-success">
                     <?php 
                         if($_GET['msg'] == 'success') echo "Form submitted successfully!"; 
-                        if($_GET['msg'] == 'updated') echo "Form updated successfully!"; 
+                        if($_GET['msg'] == 'edited') echo "Form updated successfully!"; 
                     ?>
                 </div>
             <?php endif; ?>
@@ -183,7 +183,7 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
             <!-- Gift Card Preview — landscape 1320×880 ratio = 3:2 -->
             <div id="printableCard" style="width: 100%; aspect-ratio: 1320/880; background-image: url('../assets/Gift.webp'); background-size: 100% 100%; border-radius: 12px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.15); overflow: hidden; container-type: inline-size; margin-bottom: 0.5rem;">
 
-                <!-- BALAK NAME -->
+                <!-- BALIKA NAME -->
                 <div style="position:absolute; top:34.8%; left:41%; width:38%; height:7%; display:flex; align-items:center; overflow:hidden;">
                     <span id="modalName" style="font-size:2.5cqw; font-weight:600; color:#1a237e; font-family:sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
                 </div>

@@ -9,15 +9,15 @@ $dept_id = $_SESSION['dept_id'];
 
 // Stats
 if ($dept_id == 1) {
-    $myForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ?");
+    $myForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ? AND is_archived = 0");
     $myForms->execute([$v_id]);
     $fCount = $myForms->fetchColumn();
 
-    $approvedForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ? AND status = 'approved'");
+    $approvedForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ? AND status = 'approved' AND is_archived = 0");
     $approvedForms->execute([$v_id]);
     $appFCount = $approvedForms->fetchColumn();
 
-    $rejectedForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ? AND status = 'rejected'");
+    $rejectedForms = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE volunteer_id = ? AND status = 'rejected' AND is_archived = 0");
     $rejectedForms->execute([$v_id]);
     $rejFCount = $rejectedForms->fetchColumn();
 } else {

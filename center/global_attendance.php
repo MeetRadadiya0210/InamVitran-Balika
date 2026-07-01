@@ -37,7 +37,10 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     <h1>Global Attendance Records</h1>
                     <p style="color: #64748b; font-weight: 500;">Manage and view approved attendance records for your center.</p>
                 </div>
-                <div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" style="background: #10b981; color: white;" onclick="openImportModal()">
+                        <i class="fas fa-file-excel"></i> Bulk Update (Excel)
+                    </button>
                     <!-- Center can also add manual records if required -->
                     <button class="btn btn-primary" onclick="openAddModal()">
                         <i class="fas fa-plus-circle"></i> Add New Record
@@ -58,12 +61,11 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     <table class="excel-table" id="attendanceTable">
                         <thead>
                             <tr>
-                                <th>Mandal Name</th>
                                 <th>Volunteer Name</th>
-                                <th>Balak Name</th>
+                                <th>Balika Name</th>
                                 <th>Mother Name</th>
                                 <th>Father Name</th>
-                                <th>Balak ID</th>
+                                <th>Balika ID</th>
                                 <th>Mother ID</th>
                                 <th>Father ID</th>
                                 <th>Status</th>
@@ -112,7 +114,7 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     </div>
 
                     <div class="form-group" style="margin-top: 15px;">
-                        <label>Balak Name *</label>
+                        <label>Balika Name *</label>
                         <input type="text" id="child_name" name="child_name" required>
                     </div>
 
@@ -129,7 +131,7 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                     
                     <div class="form-grid" style="margin-top: 15px;">
                         <div class="form-group">
-                            <label>Balak Member ID</label>
+                            <label>Balika Member ID</label>
                             <input type="text" id="child_smvs_id" name="child_smvs_id">
                         </div>
                         <div class="form-group">
@@ -175,6 +177,37 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                         <i class="fas fa-download"></i> Download Card
                     </a>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import CSV Modal -->
+    <div id="importModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Bulk Update Member IDs</h3>
+                <button class="modal-close" onclick="closeImportModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; color: #64748b; font-size: 0.9rem;">
+                    Upload the modified Excel (.xlsx) file to update Member IDs in bulk. Make sure you do not change the "Record ID" or "Source" columns.
+                </p>
+                <form id="importForm">
+                    <div class="form-group">
+                        <label>Select Excel File *</label>
+                        <input type="file" id="csv_file" name="csv_file" accept=".xlsx" required style="padding: 10px; border: 2px dashed #cbd5e1; border-radius: 8px; width: 100%;">
+                    </div>
+                    
+                    <!-- Progress / Error messages container -->
+                    <div id="importMessage" style="margin-top: 15px; font-weight: 600; font-size: 0.9rem;"></div>
+
+                    <div style="margin-top: 25px; text-align: right;">
+                        <button type="button" class="btn" style="background:#f1f5f9; color:#475569; margin-right:10px;" onclick="closeImportModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="importBtn" style="background: #10b981; border: none;">
+                            <i class="fas fa-upload"></i> Upload & Update
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

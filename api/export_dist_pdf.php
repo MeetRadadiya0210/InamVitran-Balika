@@ -42,7 +42,11 @@ if ($status_filter === 'distributed') {
     $query .= " AND f.gift_distributed = 0";
 }
 
-$query .= " ORDER BY f.gift_distributed DESC, f.distributed_at DESC, CAST(f.standard AS UNSIGNED) ASC";
+if ($sortBy === 'standard') {
+    $query .= " ORDER BY (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, f.gift_distributed DESC, f.distributed_at DESC";
+} else {
+    $query .= " ORDER BY f.gift_distributed DESC, f.distributed_at DESC, (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC";
+}
 $stmt = $pdo->prepare($query);
 $stmt->execute($params);
 $data = $stmt->fetchAll();

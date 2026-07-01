@@ -17,7 +17,7 @@ $existing_mandals = $pdo->query("SELECT DISTINCT mandal_name FROM forms WHERE ma
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bal Sanchalak Volunteer | SMVS</title>
+    <title>Balika Sanchalak Volunteer | SMVS</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -28,7 +28,7 @@ $existing_mandals = $pdo->query("SELECT DISTINCT mandal_name FROM forms WHERE ma
         <div class="main-content">
             <header>
                 <div>
-                    <h1>Bal Sanchalak Volunteer</h1>
+                    <h1>Balika Sanchalak Volunteer</h1>
                     <p style="color: #64748b;">Manage volunteers who are responsible for collecting applicant data.</p>
                 </div>
                 <button class="btn btn-primary" onclick="openModal('addModal')">

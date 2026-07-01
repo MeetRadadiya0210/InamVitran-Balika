@@ -47,7 +47,7 @@ try {
     $countStmt->execute($params);
     $total_records = $countStmt->fetchColumn();
 
-    $dataQuery = "SELECT * FROM ($baseQuery) AS combined_table $whereClause ORDER BY record_id DESC LIMIT $limit OFFSET $offset";
+    $dataQuery = "SELECT * FROM ($baseQuery) AS combined_table $whereClause ORDER BY mandal_name ASC, record_id DESC LIMIT $limit OFFSET $offset";
     $dataStmt = $pdo->prepare($dataQuery);
     $dataStmt->execute($params);
     $records = $dataStmt->fetchAll(PDO::FETCH_ASSOC);

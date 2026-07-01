@@ -53,6 +53,45 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.disabled = false;
         }
     });
+
+    // Form submission for CSV Import
+    if (document.getElementById('importForm')) {
+        document.getElementById('importForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const btn = document.getElementById('importBtn');
+            const msgBox = document.getElementById('importMessage');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            btn.disabled = true;
+            msgBox.innerHTML = '<span style="color: #64748b;">Processing file... Please wait.</span>';
+
+            try {
+                const res = await fetch('ajax/import_attendance.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    msgBox.innerHTML = `<span style="color: #10b981;">${data.message}</span>`;
+                    setTimeout(() => {
+                        closeImportModal();
+                        loadRecords(1);
+                    }, 2000);
+                } else {
+                    msgBox.innerHTML = `<span style="color: #ef4444;">${data.message}</span>`;
+                }
+            } catch (err) {
+                console.error(err);
+                msgBox.innerHTML = `<span style="color: #ef4444;">Upload failed. Server error.</span>`;
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    }
 });
 
 async function loadRecords(page = 1) {
@@ -76,16 +115,31 @@ async function loadRecords(page = 1) {
                 return;
             }
             
-            tbody.innerHTML = data.records.map(record => {
+            let currentMandal = null;
+            let rowsHtml = '';
+            
+            data.records.forEach(record => {
+                if (record.mandal_name !== currentMandal) {
+                    currentMandal = record.mandal_name;
+                    rowsHtml += `
+                        <tr style="background-color: #f8fafc;">
+                            <td colspan="9" style="padding: 15px; border-bottom: 2px solid #e2e8f0; text-align: left;">
+                                <span style="background: #e0e7ff; color: #4338ca; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 1.05rem; display: inline-block; white-space: nowrap; border: 1px solid #c7d2fe; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                    <i class="fas fa-users" style="margin-right: 8px;"></i> ${escapeHTML(currentMandal)}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }
+
                 const statusClass = record.status === 'approved' ? 'status-approved' : 'status-pending';
                 const actionBtns = `
                     <button onclick='editRecord(${JSON.stringify(record).replace(/'/g, "&apos;")})' class="btn-action btn-edit btn-sm" title="Edit Record"><i class="fas fa-edit"></i> Edit</button>
                     ${CARD_GENERATION_ENABLED ? `<button onclick="generateCard('${record.id}', '${escapeQuote(record.child_name)}', '${escapeQuote(record.mother_name)}', '${escapeQuote(record.father_name)}', '${escapeQuote(record.child_smvs_id)}', '${escapeQuote(record.mother_smvs_id)}', '${escapeQuote(record.father_smvs_id)}', '${escapeQuote(record.mandal_name)}')" class="btn-action btn-sm"><i class="fas fa-id-card"></i> Create Card</button>` : ''}
                 `;
 
-                return `
+                rowsHtml += `
                     <tr>
-                        <td style="font-weight: 600;">${escapeHTML(record.mandal_name)}</td>
                         <td>${escapeHTML(record.volunteer_name || 'N/A')}</td>
                         <td><strong>${escapeHTML(record.child_name)}</strong></td>
                         <td>${escapeHTML(record.mother_name)}</td>
@@ -99,7 +153,9 @@ async function loadRecords(page = 1) {
                         </td>
                     </tr>
                 `;
-            }).join('');
+            });
+            
+            tbody.innerHTML = rowsHtml;
             
             // Render Pagination
             if (data.pagination) {
@@ -192,6 +248,16 @@ function editRecord(record) {
 
 function closeModal() {
     document.getElementById('recordModal').style.display = 'none';
+}
+
+function openImportModal() {
+    document.getElementById('importForm').reset();
+    document.getElementById('importMessage').innerHTML = '';
+    document.getElementById('importModal').style.display = 'flex';
+}
+
+function closeImportModal() {
+    document.getElementById('importModal').style.display = 'none';
 }
 
 function closePreviewModal() {

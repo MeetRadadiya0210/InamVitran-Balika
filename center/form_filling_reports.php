@@ -45,7 +45,7 @@ $mandalStmt->execute([$center_id, $center_id]);
 $mandals = $mandalStmt->fetchAll(PDO::FETCH_COLUMN);
 
 // Fetch unique Standards for the dropdown filter
-$standardStmt = $pdo->prepare("SELECT DISTINCT standard FROM forms WHERE center_id = ? AND is_archived = 0 ORDER BY CAST(standard AS UNSIGNED) ASC");
+$standardStmt = $pdo->prepare("SELECT DISTINCT standard FROM forms WHERE center_id = ? AND is_archived = 0 ORDER BY (CASE WHEN standard = 'Balvatika' THEN 0 WHEN standard = 'Junior KG' THEN 1 WHEN standard = 'Senior KG' THEN 2 WHEN standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) WHEN standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) ELSE 99 END) ASC");
 $standardStmt->execute([$center_id]);
 $standards = $standardStmt->fetchAll(PDO::FETCH_COLUMN);
 
@@ -218,7 +218,7 @@ $records = $stmt->fetchAll();
             ?>
                 <header>
                     <h1>Applicant Details</h1>
-                    <a href="?vol_id=<?php echo $details['volunteer_id']; ?>" class="btn" style="background: #e2e8f0;">Back to List</a>
+                    <a href="javascript:void(0)" onclick="window.history.back();" class="btn" style="background: #e2e8f0; color: #475569; font-weight: 600; padding: 8px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;"><i class="fas fa-arrow-left"></i> Back to List</a>
                 </header>
                 
                 <div class="stat-card detail-view-card">
@@ -338,6 +338,14 @@ $records = $stmt->fetchAll();
                                                   </button>
                                             <?php endif; ?>
                                         </div>
+
+                                        <div style="margin-top: 30px; border-top: 1px dashed #e2e8f0; padding-top: 20px; width: 100%; max-width: 400px; text-align: left;">
+                                            <h5 style="color: var(--danger); margin-top: 0; margin-bottom: 10px; font-family: 'Outfit'; font-size: 0.95rem;">Revoke Approval</h5>
+                                            <textarea id="rejectionReason" class="form-control" rows="2" placeholder="Enter reason for rejection..." style="width: 100%; border-radius: 8px; border: 2px solid #fee2e2; padding: 10px; margin-bottom: 10px; font-family: 'Inter'; font-size: 0.9rem; resize: none;"></textarea>
+                                            <button onclick="updateStatus(<?php echo $details['id']; ?>, 'rejected')" class="btn" style="background: var(--danger); color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                                <i class="fas fa-times-circle"></i> Reject Form
+                                            </button>
+                                        </div>
                                     <?php endif; ?>
                                     <?php if ($details['status'] === 'rejected'): ?>
                                         <p style="color: var(--danger); font-weight: 600; background: #fff1f2; padding: 1rem 2rem; border-radius: 8px; border: 1px solid #fda4af;">
@@ -383,6 +391,11 @@ $records = $stmt->fetchAll();
                         <p style="color: #64748b;">Detailed overview of students and form submission status.</p>
                     </div>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <?php if ($total_pending > 0 && ($status_filter === '' || $status_filter === 'pending')): ?>
+                        <button onclick="bulkApprove()" class="btn" style="background: var(--success); color: white; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);">
+                            <i class="fas fa-check-double"></i> Approve All Pending
+                        </button>
+                        <?php endif; ?>
                         <a href="../api/export_pdf.php?mandal_name=<?php echo urlencode($mandal_filter); ?>&standard=<?php echo urlencode($standard_filter); ?>&status=<?php echo urlencode($status_filter); ?>" target="_blank" class="btn" style="background: #ef4444; color: white; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; border-radius: 10px;">
                             <i class="fas fa-file-pdf"></i> Export PDF Report
                         </a>
@@ -390,7 +403,7 @@ $records = $stmt->fetchAll();
                             <i class="fas fa-file-excel"></i> Export Excel Report
                         </a>
                         <a href="../api/export_global.php?mandal_name=<?php echo urlencode($mandal_filter); ?>" class="btn" style="background: #3b82f6; color: white; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; border-radius: 10px;">
-                            <i class="fas fa-globe"></i> Export Global Excel
+                            <i class="fas fa-file-excel"></i> Export Global Excel
                         </a>
                     </div>
                 </header>
@@ -563,8 +576,11 @@ $records = $stmt->fetchAll();
                                         <td style="font-weight: 600; color: #64748b; font-size: 0.85rem;">
                                             <?php echo date('d M Y h:i A', strtotime($r['created_at'])); ?>
                                         </td>
-                                        <td>
+                                        <td style="display: flex; gap: 5px;">
                                             <a href="?form_id=<?php echo $r['id']; ?>" class="btn btn-primary" style="padding: 5px 12px; font-size: 0.8rem; white-space: nowrap;">View Details</a>
+                                            <button onclick="deleteForm(<?php echo $r['id']; ?>)" class="btn" style="background: var(--danger); color: white; border: none; padding: 5px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer;" title="Delete Form">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                     <?php endforeach; ?>
@@ -587,7 +603,7 @@ $records = $stmt->fetchAll();
             <!-- Gift Card Preview — landscape 1320×880 ratio = 3:2 -->
             <div id="printableCard" onclick="showCardCoords(event)" style="cursor:crosshair; width: 100%; aspect-ratio: 1320/880; background-image: url('../assets/Gift.webp'); background-size: 100% 100%; border-radius: 12px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.15); overflow: hidden; container-type: inline-size; margin-bottom: 0.5rem;">
 
-                <!-- BALAK NAME -->
+                <!-- BALIKA NAME -->
                 <div style="position:absolute; top:34.8%; left: 41%; width:40%; height:7%; display:flex; align-items:center; overflow:hidden;">
                     <span id="modalName" style="font-size: 2.5cqw; font-weight:600; color:#1a237e; font-family:sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
                 </div>
@@ -652,6 +668,27 @@ $records = $stmt->fetchAll();
             document.getElementById('qrModal').style.display = 'none';
         }
 
+        async function bulkApprove() {
+            if (!confirm('Are you sure you want to approve ALL pending forms matching your current filters?')) return;
+            
+            const formData = new FormData();
+            formData.append('mandal_name', '<?php echo addslashes($mandal_filter); ?>');
+            formData.append('standard', '<?php echo addslashes($standard_filter); ?>');
+            
+            try {
+                const res = await fetch('../api/bulk_approve.php', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Success: ' + data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (e) {
+                alert('Request failed');
+            }
+        }
+
         function showCardCoords(e) {
             const card = document.getElementById('printableCard');
             const rect = card.getBoundingClientRect();
@@ -663,6 +700,25 @@ $records = $stmt->fetchAll();
             box.style.display = 'block';
             document.getElementById('coordText').innerHTML =
                 `<strong>top: ${topPct}%</strong> &nbsp;|&nbsp; <strong>left: ${leftPct}%</strong>`;
+        }
+
+        async function deleteForm(formId) {
+            if (!confirm('Are you sure you want to delete this form? This action will remove the form from the list.')) return;
+            
+            const formData = new FormData();
+            formData.append('form_id', formId);
+            
+            try {
+                const res = await fetch('../api/delete_form.php', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (e) {
+                alert('Request failed');
+            }
         }
 
         async function downloadGiftCard() {
@@ -746,5 +802,13 @@ $records = $stmt->fetchAll();
 
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script src="../assets/js/global-attendance.js"></script>
+    <script>
+        // Force reload when navigating back to reflect status changes
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
 </body>
 </html>

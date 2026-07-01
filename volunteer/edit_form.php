@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $form_id,
             $_SESSION['user_id']
         ]);
-        header("Location: view_forms.php?msg=updated");
+        header("Location: view_forms.php?msg=edited");
         exit;
     } catch (PDOException $e) {
         $msg = 'Error: ' . $e->getMessage();
@@ -269,7 +269,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td class="field-num">(6)</td>
                         <td>
                             <div class="field-label">Passed Standard (Std):</div>
-                            <input type="text" name="standard" value="<?php echo h($form['standard']); ?>" required>
+                            <select name="standard" required style="width: 100%; padding: 10px; border: 1px solid #000;">
+                                <option value="">Select Standard / Semester</option>
+                                <optgroup label="Pre-Primary">
+                                    <option value="Balvatika" <?php echo $form['standard'] == 'Balvatika' ? 'selected' : ''; ?>>Balvatika</option>
+                                    <option value="Junior KG" <?php echo $form['standard'] == 'Junior KG' ? 'selected' : ''; ?>>Junior KG</option>
+                                    <option value="Senior KG" <?php echo $form['standard'] == 'Senior KG' ? 'selected' : ''; ?>>Senior KG</option>
+                                </optgroup>
+                                <optgroup label="School">
+                                    <?php for($i=1; $i<=12; $i++): ?>
+                                        <option value="Std <?php echo $i; ?>" <?php echo $form['standard'] == "Std $i" ? 'selected' : ''; ?>>Std <?php echo $i; ?></option>
+                                    <?php endfor; ?>
+                                </optgroup>
+                                <optgroup label="College">
+                                    <?php for($i=1; $i<=8; $i++): ?>
+                                        <option value="Sem <?php echo $i; ?>" <?php echo $form['standard'] == "Sem $i" ? 'selected' : ''; ?>>Sem <?php echo $i; ?></option>
+                                    <?php endfor; ?>
+                                </optgroup>
+                            </select>
                         </td>
                         <td>
                             <div class="field-label">School / College Name:</div>

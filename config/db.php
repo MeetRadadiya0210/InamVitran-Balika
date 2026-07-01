@@ -6,15 +6,17 @@ $isLocal = in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1', ':
 if ($isLocal) {
     // ── Local XAMPP config ──
     $host    = 'localhost';
-    $db      = 'inam_vitran';
+    $db      = 'inam_vitran_balika';
     $user    = 'root';
     $pass    = '';
 } else {
     // ── InfinityFree Live config ──
-    $host    = 'sql301.infinityfree.com';
-    $db      = 'if0_41900804_inam_vitran';
-    $user    = 'if0_41900804';
-    $pass    = getenv('DB_PASS') ?: 'Shreeji0810';
+    // Aapko InfinityFree ke "MySQL Databases" section me jaakar exact Host Name check karna hoga
+    $host    = 'sql300.infinityfree.com'; // ise change kare agar host alag ho
+    $db      = 'if0_42256575_inam_vitran_balika'; // Ye database aapko cPanel me create karna hoga
+    $user    = 'if0_42256575';
+    // NICHE APNA EXACT INFINITYFREE vPANEL PASSWORD DALEIN (abhi maine Shreeji0810 kar diya hai)
+    $pass    = 'Shreeji0810';
 }
 
 $charset = 'utf8mb4';
@@ -52,7 +54,7 @@ if (!isset($GLOBALS['_pdo_instance'])) {
     } catch (\PDOException $e) {
         http_response_code(503);
         error_log("[DB ERROR] " . $e->getMessage());
-        die(json_encode(['success' => false, 'message' => 'Database connection failed. Please try again later.']));
+        die(json_encode(['success' => false, 'message' => 'DB Error: ' . $e->getMessage()]));
     }
 } else {
     $pdo = $GLOBALS['_pdo_instance'];
@@ -62,7 +64,7 @@ if (!isset($GLOBALS['_pdo_instance'])) {
 if (!isset($GLOBALS['_migrations_done'])) {
     $GLOBALS['_migrations_done'] = true;
 
-    if ($isLocal && !file_exists(__DIR__ . '/.installed_db')) {
+    if (!file_exists(__DIR__ . '/.installed_db')) {
         // system_settings
         $pdo->exec("CREATE TABLE IF NOT EXISTS system_settings (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -95,6 +97,21 @@ if (!isset($GLOBALS['_migrations_done'])) {
             "ALTER TABLE forms ADD COLUMN distributed_by INT DEFAULT NULL AFTER distributed_at",
             "ALTER TABLE forms ADD COLUMN is_archived TINYINT DEFAULT 0",
             "ALTER TABLE forms ADD COLUMN resubmit_count INT DEFAULT 0",
+            "ALTER TABLE forms ADD COLUMN mother_name VARCHAR(100) AFTER father_name",
+            "ALTER TABLE forms ADD COLUMN mandal_name VARCHAR(100) AFTER city",
+            "ALTER TABLE forms ADD COLUMN sabha_type VARCHAR(50) AFTER mandal_name",
+            "ALTER TABLE forms ADD COLUMN standard VARCHAR(50)",
+            "ALTER TABLE forms ADD COLUMN school_name VARCHAR(255)",
+            "ALTER TABLE forms ADD COLUMN percentage DECIMAL(5,2)",
+            "ALTER TABLE forms ADD COLUMN grade VARCHAR(10)",
+            "ALTER TABLE forms ADD COLUMN rank VARCHAR(50)",
+            "ALTER TABLE forms ADD COLUMN mother_dob DATE",
+            "ALTER TABLE forms ADD COLUMN father_dob DATE",
+            "ALTER TABLE forms ADD COLUMN child_member_id VARCHAR(50)",
+            "ALTER TABLE forms ADD COLUMN father_member_id VARCHAR(50)",
+            "ALTER TABLE forms ADD COLUMN mother_member_id VARCHAR(50)",
+            "ALTER TABLE forms ADD COLUMN contact_area VARCHAR(100)",
+            "ALTER TABLE volunteers ADD COLUMN mandal_name VARCHAR(100)",
             "ALTER TABLE distribution_records ADD COLUMN is_archived TINYINT DEFAULT 0",
             "ALTER TABLE centers ADD COLUMN allow_volunteer_card_download TINYINT DEFAULT 1",
             "ALTER TABLE global_attendance ADD COLUMN is_archived TINYINT DEFAULT 0",

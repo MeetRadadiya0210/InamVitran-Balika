@@ -9,9 +9,9 @@ $center_id = $_SESSION['center_id'] ?? $_SESSION['user_id'];
 $groupBy = $_GET['group_by'] ?? 'std';
 
 if ($groupBy === 'mandal') {
-    $query = "SELECT * FROM forms WHERE center_id = ? AND status = 'approved' AND is_archived = 0 ORDER BY mandal_name ASC, CAST(standard AS UNSIGNED) ASC, CAST(percentage AS DECIMAL(10,2)) DESC";
+    $query = "SELECT * FROM forms WHERE center_id = ? AND status = 'approved' AND is_archived = 0 ORDER BY mandal_name ASC, (CASE WHEN standard = 'Balvatika' THEN 0 WHEN standard = 'Junior KG' THEN 1 WHEN standard = 'Senior KG' THEN 2 WHEN standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) WHEN standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) ELSE 99 END) ASC, CAST(percentage AS DECIMAL(10,2)) DESC";
 } else {
-    $query = "SELECT * FROM forms WHERE center_id = ? AND status = 'approved' AND is_archived = 0 ORDER BY CAST(standard AS UNSIGNED) ASC, CAST(percentage AS DECIMAL(10,2)) DESC";
+    $query = "SELECT * FROM forms WHERE center_id = ? AND status = 'approved' AND is_archived = 0 ORDER BY (CASE WHEN standard = 'Balvatika' THEN 0 WHEN standard = 'Junior KG' THEN 1 WHEN standard = 'Senior KG' THEN 2 WHEN standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) WHEN standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) ELSE 99 END) ASC, CAST(percentage AS DECIMAL(10,2)) DESC";
 }
 $stmt = $pdo->prepare($query);
 $stmt->execute([$center_id]);
@@ -80,7 +80,7 @@ foreach($students as $s) {
         <div class="main-content">
             <header>
                 <div>
-                    <h1>Ranked Student List</h1>
+                    <h1>Ranked Student List <span style="font-size: 1.4rem; color: var(--primary); font-weight: 600;">| <?php echo h($_SESSION['full_name']); ?></span></h1>
                     <p style="color: #64748b;">Overview of approved students grouped by <?php echo $groupBy === 'mandal' ? 'Mandal' : 'Standard'; ?> and ranked by performance.</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 15px;">

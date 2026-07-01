@@ -13,13 +13,13 @@ if ($groupBy === 'mandal') {
               FROM forms f 
               JOIN centers c ON f.center_id = c.id
               WHERE f.center_id = ? AND f.status = 'approved' AND f.is_archived = 0
-              ORDER BY f.mandal_name ASC, CAST(f.standard AS UNSIGNED) ASC, CAST(f.percentage AS DECIMAL(10,2)) DESC";
+              ORDER BY f.mandal_name ASC, (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, CAST(f.percentage AS DECIMAL(10,2)) DESC";
 } else {
     $query = "SELECT f.*, c.center_name 
               FROM forms f 
               JOIN centers c ON f.center_id = c.id
               WHERE f.center_id = ? AND f.status = 'approved' AND f.is_archived = 0
-              ORDER BY CAST(f.standard AS UNSIGNED) ASC, CAST(f.percentage AS DECIMAL(10,2)) DESC";
+              ORDER BY (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, CAST(f.percentage AS DECIMAL(10,2)) DESC";
 }
 $stmt = $pdo->prepare($query);
 $stmt->execute([$center_id]);

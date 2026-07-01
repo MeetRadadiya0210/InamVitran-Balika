@@ -122,6 +122,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Inam-Vitran</title>
+    <!-- Add Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -287,11 +289,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
+            margin-top: 5px;
         }
 
         .form-group {
@@ -488,7 +495,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             .logo-section { margin-bottom: 1.2rem; }
             .logo { font-size: 1.8rem !important; margin-bottom: 0; }
-            .subtitle { font-size: 0.8rem; }
+            .subtitle { font-size: 0.9rem; margin-top: 0.1rem; }
             .org-title { font-size: 1.2rem; margin-bottom: 0.8rem; line-height: 1.2; }
             .role-selector {
                 flex-direction: column !important;
@@ -534,7 +541,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="login-container">
         <div class="logo-section">
             <div class="logo">Inam-Vitran</div>
-            <p class="subtitle">Premium Management System</p>
+            <p class="subtitle">Balika Mandal</p>
         </div>
 
         <?php if ($error): ?>

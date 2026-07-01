@@ -284,7 +284,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td class="field-num">(5)</td>
                         <td style="width: 30%;">
                             <div class="field-label">Passed Standard (Std):</div>
-                            <input type="text" name="standard" required>
+                            <select name="standard" required style="width: 100%; padding: 10px; border: 1px solid #000;">
+                                <option value="">Select Standard / Semester</option>
+                                <optgroup label="Pre-Primary">
+                                    <option value="Balvatika">Balvatika</option>
+                                    <option value="Junior KG">Junior KG</option>
+                                    <option value="Senior KG">Senior KG</option>
+                                </optgroup>
+                                <optgroup label="School">
+                                    <?php for($i=1; $i<=12; $i++): ?>
+                                        <option value="Std <?php echo $i; ?>">Std <?php echo $i; ?></option>
+                                    <?php endfor; ?>
+                                </optgroup>
+                                <optgroup label="College">
+                                    <?php for($i=1; $i<=8; $i++): ?>
+                                        <option value="Sem <?php echo $i; ?>">Sem <?php echo $i; ?></option>
+                                    <?php endfor; ?>
+                                </optgroup>
+                            </select>
                         </td>
                         <td>
                             <div class="field-label">School / College Name:</div>

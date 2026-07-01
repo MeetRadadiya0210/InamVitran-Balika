@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS inam_vitran;
-USE inam_vitran;
+CREATE DATABASE IF NOT EXISTS inam_vitran_balika;
+USE inam_vitran_balika;
 
 -- Departments
 CREATE TABLE IF NOT EXISTS departments (
