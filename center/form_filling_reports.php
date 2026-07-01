@@ -44,10 +44,7 @@ $mandalStmt = $pdo->prepare("SELECT DISTINCT mandal_name FROM forms WHERE center
 $mandalStmt->execute([$center_id, $center_id]);
 $mandals = $mandalStmt->fetchAll(PDO::FETCH_COLUMN);
 
-// Fetch unique Standards for the dropdown filter
-$standardStmt = $pdo->prepare("SELECT DISTINCT standard FROM forms WHERE center_id = ? AND is_archived = 0 ORDER BY (CASE WHEN standard = 'Balvatika' THEN 0 WHEN standard = 'Junior KG' THEN 1 WHEN standard = 'Senior KG' THEN 2 WHEN standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) WHEN standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(standard, 5) AS UNSIGNED) ELSE 99 END) ASC");
-$standardStmt->execute([$center_id]);
-$standards = $standardStmt->fetchAll(PDO::FETCH_COLUMN);
+// Removed dynamic standard fetch as it's now hardcoded
 
 // Main Query to Fetch Records
 $query = "SELECT f.*, v.full_name as vol_name, v.mandal_name as vol_mandal 
@@ -470,11 +467,21 @@ $records = $stmt->fetchAll();
                                 <label><i class="fas fa-graduation-cap"></i> Standard</label>
                                 <select name="standard" class="filter-control">
                                     <option value="">-- All Standards --</option>
-                                    <?php foreach($standards as $std): ?>
-                                        <option value="<?php echo h($std); ?>" <?php echo $standard_filter === $std ? 'selected' : ''; ?>>
-                                            Standard <?php echo h($std); ?>
-                                        </option>
-                                    <?php endforeach; ?>
+                                    <optgroup label="Pre-Primary">
+                                        <option value="Balvatika" <?php echo $standard_filter === 'Balvatika' ? 'selected' : ''; ?>>Balvatika</option>
+                                        <option value="Junior KG" <?php echo $standard_filter === 'Junior KG' ? 'selected' : ''; ?>>Junior KG</option>
+                                        <option value="Senior KG" <?php echo $standard_filter === 'Senior KG' ? 'selected' : ''; ?>>Senior KG</option>
+                                    </optgroup>
+                                    <optgroup label="School">
+                                        <?php for($i=1; $i<=12; $i++): ?>
+                                            <option value="Std <?php echo $i; ?>" <?php echo $standard_filter === "Std $i" ? 'selected' : ''; ?>>Std <?php echo $i; ?></option>
+                                        <?php endfor; ?>
+                                    </optgroup>
+                                    <optgroup label="College">
+                                        <?php for($i=1; $i<=8; $i++): ?>
+                                            <option value="Sem <?php echo $i; ?>" <?php echo $standard_filter === "Sem $i" ? 'selected' : ''; ?>>Sem <?php echo $i; ?></option>
+                                        <?php endfor; ?>
+                                    </optgroup>
                                 </select>
                             </div>
 
