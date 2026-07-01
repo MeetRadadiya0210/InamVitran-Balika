@@ -29,7 +29,6 @@
 
         <li class="menu-label">History & Archives</li>
         <li><a href="campaign_history.php?v=1.1" class="<?php echo $currentPage == 'campaign_history.php' ? 'active' : ''; ?>"><i class="fas fa-archive"></i> Campaign History</a></li>
-        <li><a href="clean_standards.php?v=1.1" class="<?php echo $currentPage == 'clean_standards.php' ? 'active' : ''; ?>"><i class="fas fa-broom"></i> Data Cleanup</a></li>
 
         <li class="sidebar-logout">
             <a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a>
