@@ -77,13 +77,14 @@ foreach($groupedStudents as $std => $stdStudents) {
     $pdf->SetFillColor(241, 245, 249);
     $pdf->SetTextColor(71, 85, 105);
     
-    $w = array(15, 80, 50, 25, 20);
+    $w = array(12, 15, 68, 50, 25, 20);
     
     $pdf->Cell($w[0], 6, 'Rank', 1, 0, 'C', true);
-    $pdf->Cell($w[1], 6, 'Student Name', 1, 0, 'L', true);
-    $pdf->Cell($w[2], 6, ($groupBy === 'mandal' ? 'Standard' : 'Mandal Name'), 1, 0, 'L', true);
-    $pdf->Cell($w[3], 6, 'Percentage', 1, 0, 'C', true);
-    $pdf->Cell($w[4], 6, 'Assigned', 1, 1, 'C', true);
+    $pdf->Cell($w[1], 6, 'SR. NO', 1, 0, 'C', true);
+    $pdf->Cell($w[2], 6, 'Student Name', 1, 0, 'L', true);
+    $pdf->Cell($w[3], 6, ($groupBy === 'mandal' ? 'Standard' : 'Mandal Name'), 1, 0, 'L', true);
+    $pdf->Cell($w[4], 6, 'Percentage', 1, 0, 'C', true);
+    $pdf->Cell($w[5], 6, 'Assigned', 1, 1, 'C', true);
 
     $pdf->SetFont('Arial', '', 9);
     $pdf->SetTextColor(30, 41, 59);
@@ -96,10 +97,11 @@ foreach($groupedStudents as $std => $stdStudents) {
         $groupVal = $groupBy === 'mandal' ? $s['standard'] : $s['mandal_name'];
         
         $pdf->Cell($w[0], 6, '#' . $counter, 1, 0, 'C');
-        $pdf->Cell($w[1], 6, substr($fullName, 0, 45), 1, 0, 'L');
-        $pdf->Cell($w[2], 6, substr($groupVal, 0, 25), 1, 0, 'L');
-        $pdf->Cell($w[3], 6, $s['percentage'] . '%', 1, 0, 'C');
-        $pdf->Cell($w[4], 6, $s['rank'] ?: '-', 1, 1, 'C');
+        $pdf->Cell($w[1], 6, $s['token_number'] ?: '-', 1, 0, 'C');
+        $pdf->Cell($w[2], 6, substr($fullName, 0, 40), 1, 0, 'L');
+        $pdf->Cell($w[3], 6, substr($groupVal, 0, 25), 1, 0, 'L');
+        $pdf->Cell($w[4], 6, $s['percentage'] . '%', 1, 0, 'C');
+        $pdf->Cell($w[5], 6, $s['rank'] ?: '-', 1, 1, 'C');
         $counter++;
     }
     $pdf->Ln(4);
