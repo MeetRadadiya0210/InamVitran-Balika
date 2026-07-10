@@ -16,13 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->beginTransaction();
 
             // Fetch the standard and token_number of the form
-            $formStmt = $pdo->prepare("SELECT standard, token_number FROM forms WHERE id = ?");
+            $formStmt = $pdo->prepare("SELECT standard, token_number, center_id FROM forms WHERE id = ?");
             $formStmt->execute([$form_id]);
             $form = $formStmt->fetch();
 
             $sr_no = null;
             if ($status === 'approved' && $form && empty($form['token_number'])) {
-                $sr_no = generateSrNo($pdo, $form['standard']);
+                $sr_no = generateSrNo($pdo, $form['standard'], $form['center_id']);
                 $stmt = $pdo->prepare("UPDATE forms SET status = ?, rejection_reason = ?, token_number = ? WHERE id = ?");
                 $stmt->execute([$status, $reason, $sr_no, $form_id]);
             } else {

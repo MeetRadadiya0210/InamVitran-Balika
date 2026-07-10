@@ -18,8 +18,8 @@ try {
     $stmt = $pdo->prepare("UPDATE forms SET token_number = NULL");
     $stmt->execute();
 
-    // Get all approved forms ordered by standard and then created_at so older ones get earlier numbers
-    $stmt = $pdo->prepare("SELECT id, standard FROM forms WHERE status = 'approved' ORDER BY standard ASC, created_at ASC");
+    // Get all approved forms ordered by center_id, standard and then created_at
+    $stmt = $pdo->prepare("SELECT id, standard, center_id FROM forms WHERE status = 'approved' ORDER BY center_id ASC, standard ASC, created_at ASC");
     $stmt->execute();
     $forms = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -30,27 +30,29 @@ try {
     $count = 0;
     foreach ($forms as $form) {
         $std = $form['standard'];
+        $cid = $form['center_id'];
+        $counter_key = $cid . '_' . $std;
         
-        if (!isset($counters[$std])) {
-            $counters[$std] = 1;
+        if (!isset($counters[$counter_key])) {
+            $counters[$counter_key] = 1;
         }
 
         $prefix = getStandardPrefix($std);
-        $sr_no = $prefix . sprintf('%02d', $counters[$std]);
+        $sr_no = $prefix . sprintf('%02d', $counters[$counter_key]);
         
-        // Ensure no collision just in case
+        // Ensure no collision just in case for this center
         while (true) {
-            $check = $pdo->prepare("SELECT 1 FROM forms WHERE token_number = ?");
-            $check->execute([$sr_no]);
+            $check = $pdo->prepare("SELECT 1 FROM forms WHERE token_number = ? AND center_id = ?");
+            $check->execute([$sr_no, $cid]);
             if (!$check->fetchColumn()) {
                 break;
             }
-            $counters[$std]++;
-            $sr_no = $prefix . sprintf('%02d', $counters[$std]);
+            $counters[$counter_key]++;
+            $sr_no = $prefix . sprintf('%02d', $counters[$counter_key]);
         }
 
         $updateStmt->execute([$sr_no, $form['id']]);
-        $counters[$std]++;
+        $counters[$counter_key]++;
         $count++;
     }
 

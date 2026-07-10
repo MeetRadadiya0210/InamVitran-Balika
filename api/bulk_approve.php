@@ -39,7 +39,7 @@ try {
     foreach($forms as $f) {
         $sr_no = $f['token_number'];
         if (empty($sr_no)) {
-            $sr_no = generateSrNo($pdo, $f['standard']);
+            $sr_no = generateSrNo($pdo, $f['standard'], $center_id);
         }
         $updateStmt = $pdo->prepare("UPDATE forms SET status = 'approved', token_number = ? WHERE id = ?");
         $updateStmt->execute([$sr_no, $f['id']]);

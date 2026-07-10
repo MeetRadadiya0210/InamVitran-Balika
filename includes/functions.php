@@ -133,19 +133,19 @@ function getStandardPrefix($standard) {
     return 'UNK';
 }
 
-function generateSrNo($pdo, $standard) {
+function generateSrNo($pdo, $standard, $center_id) {
     $prefix = getStandardPrefix($standard);
     
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE standard = ? AND status = 'approved'");
-    $stmt->execute([$standard]);
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE center_id = ? AND standard = ? AND status = 'approved'");
+    $stmt->execute([$center_id, $standard]);
     $count = $stmt->fetchColumn();
     
     $seq = intval($count) + 1;
     
     while(true) {
         $sr_no = $prefix . sprintf('%02d', $seq);
-        $check = $pdo->prepare("SELECT 1 FROM forms WHERE token_number = ?");
-        $check->execute([$sr_no]);
+        $check = $pdo->prepare("SELECT 1 FROM forms WHERE token_number = ? AND center_id = ?");
+        $check->execute([$sr_no, $center_id]);
         if (!$check->fetchColumn()) {
             return $sr_no;
         }
