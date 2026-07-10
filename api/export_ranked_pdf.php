@@ -2,6 +2,7 @@
 require_once '../config/db.php';
 require_once '../includes/auth.php';
 require_once '../includes/functions.php';
+require_once '../includes/fpdf/fpdf.php';
 checkAuth(['admin', 'center']);
 
 $center_id = $_SESSION['center_id'] ?? $_SESSION['user_id'];
@@ -23,7 +24,7 @@ if ($groupBy === 'mandal') {
 }
 $stmt = $pdo->prepare($query);
 $stmt->execute([$center_id]);
-$students = $stmt->fetchAll();
+$students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $groupedStudents = [];
 foreach($students as $s) {
@@ -32,86 +33,76 @@ foreach($students as $s) {
 }
 
 $center_name = $students[0]['center_name'] ?? 'SMVS Center';
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Ranked Student Report | <?php echo h($center_name); ?></title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-        body { font-family: 'Inter', sans-serif; padding: 30px; color: #1e293b; line-height: 1.5; }
-        .header { text-align: center; margin-bottom: 40px; border-bottom: 3px solid #f59e0b; padding-bottom: 20px; }
-        .header h1 { margin: 0; color: #f59e0b; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; }
-        .header p { margin: 8px 0; color: #64748b; font-weight: 600; font-size: 14px; }
-        
-        .std-section { margin-bottom: 30px; page-break-inside: avoid; }
-        .std-title { background: #1e293b; color: white; padding: 10px 15px; font-size: 16px; font-weight: 700; border-radius: 5px; margin-bottom: 10px; }
-        
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
-        th { background-color: #f8fafc; font-weight: 700; text-transform: uppercase; color: #475569; }
-        tr:nth-child(even) { background-color: #f1f5f9; }
-        
-        .rank-badge { font-weight: 800; color: #f59e0b; }
-        .percentage { font-weight: 700; color: #2563eb; }
-        
-        .no-print { margin-bottom: 30px; text-align: center; }
-        .btn { display: inline-block; padding: 12px 25px; background: #f59e0b; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; font-weight: 700; }
-        
-        @media print {
-            .no-print { display: none; }
-            body { padding: 0; }
-            .std-section { border: 1px solid #e2e8f0; border-radius: 0; }
-        }
-    </style>
-</head>
-<body onload="window.print()">
-    <div class="no-print">
-        <button onclick="window.print()" class="btn">Download / Print PDF Report</button>
-        <a href="../center/student_list.php?group_by=<?php echo $groupBy; ?>" class="btn" style="background: #64748b;">Back to List</a>
-    </div>
 
-    <div class="header">
-        <h1>SMVS INAM VITRAN - RANKED STUDENT LIST</h1>
-        <p>CENTER: <?php echo h($center_name); ?> | REPORT DATE: <?php echo date('d M Y'); ?></p>
-        <p>GROUPING: <?php echo $groupBy === 'mandal' ? 'Mandal Wise' : 'Standard Wise'; ?></p>
-    </div>
+class PDF extends FPDF {
+    public $center_name = '';
+    public $groupBy = '';
 
-    <?php foreach($groupedStudents as $std => $stdStudents): ?>
-    <div class="std-section">
-        <div class="std-title"><?php echo $groupBy === 'mandal' ? 'Mandal' : 'Standard'; ?>: <?php echo h($std); ?> (<?php echo count($stdStudents); ?> Students)</div>
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 10%;">Rank</th>
-                    <th style="width: 45%;">Student Name</th>
-                    <th style="width: 25%;"><?php echo $groupBy === 'mandal' ? 'Standard' : 'Mandal Name'; ?></th>
-                    <th style="width: 10%;">Percentage</th>
-                    <th style="width: 10%;">Assigned</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php 
-                $counter = 1;
-                foreach($stdStudents as $s): ?>
-                <tr>
-                    <td class="rank-badge">#<?php echo $counter; ?></td>
-                    <td><strong><?php echo (count(explode(' ', trim($s['applicant_name']))) >= 3) ? h($s['applicant_name']) : h($s['applicant_name'] . ' ' . ($s['father_name'] ?? '')); ?></strong></td>
-                    <td><?php echo $groupBy === 'mandal' ? h($s['standard']) : h($s['mandal_name']); ?></td>
-                    <td class="percentage"><?php echo h($s['percentage']); ?>%</td>
-                    <td><?php echo h($s['rank']) ?: '-'; ?></td>
-                </tr>
-                <?php 
-                $counter++;
-                endforeach; ?>
-            </tbody>
-        </table>
-    </div>
-    <?php endforeach; ?>
+    function Header() {
+        $this->SetFont('Arial', 'B', 14);
+        $this->Cell(0, 8, 'SMVS INAM VITRAN - RANKED STUDENT LIST', 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 9);
+        $this->SetTextColor(100, 100, 100);
+        $this->Cell(0, 5, 'CENTER: ' . $this->center_name . ' | REPORT DATE: ' . date('d M Y'), 0, 1, 'C');
+        $this->Cell(0, 5, 'GROUPING: ' . ($this->groupBy === 'mandal' ? 'Mandal Wise' : 'Standard Wise'), 0, 1, 'C');
+        $this->Ln(4);
+    }
 
-    <div style="margin-top: 50px; text-align: right; font-size: 12px; color: #64748b;">
-        <p>Generated by Inam-Vitran System</p>
-    </div>
-</body>
-</html>
+    function Footer() {
+        $this->SetY(-15);
+        $this->SetFont('Arial', 'I', 8);
+        $this->SetTextColor(128, 128, 128);
+        $this->Cell(0, 10, 'Page ' . $this->PageNo() . ' | Generated by Inam-Vitran System', 0, 0, 'C');
+    }
+}
+
+$pdf = new PDF();
+$pdf->center_name = $center_name;
+$pdf->groupBy = $groupBy;
+$pdf->SetAutoPageBreak(true, 15);
+$pdf->AddPage();
+
+foreach($groupedStudents as $std => $stdStudents) {
+    if ($pdf->GetY() > 250) {
+        $pdf->AddPage();
+    }
+
+    $pdf->SetFont('Arial', 'B', 11);
+    $pdf->SetFillColor(30, 41, 59);
+    $pdf->SetTextColor(255, 255, 255);
+    $title = ($groupBy === 'mandal' ? 'Mandal: ' : 'Standard: ') . $std . ' (' . count($stdStudents) . ' Students)';
+    $pdf->Cell(0, 7, $title, 0, 1, 'L', true);
+
+    $pdf->SetFont('Arial', 'B', 9);
+    $pdf->SetFillColor(241, 245, 249);
+    $pdf->SetTextColor(71, 85, 105);
+    
+    $w = array(15, 80, 50, 25, 20);
+    
+    $pdf->Cell($w[0], 6, 'Rank', 1, 0, 'C', true);
+    $pdf->Cell($w[1], 6, 'Student Name', 1, 0, 'L', true);
+    $pdf->Cell($w[2], 6, ($groupBy === 'mandal' ? 'Standard' : 'Mandal Name'), 1, 0, 'L', true);
+    $pdf->Cell($w[3], 6, 'Percentage', 1, 0, 'C', true);
+    $pdf->Cell($w[4], 6, 'Assigned', 1, 1, 'C', true);
+
+    $pdf->SetFont('Arial', '', 9);
+    $pdf->SetTextColor(30, 41, 59);
+    
+    $counter = 1;
+    foreach($stdStudents as $s) {
+        $nameParts = explode(' ', trim($s['applicant_name']));
+        $fullName = (count($nameParts) >= 3) ? $s['applicant_name'] : trim($s['applicant_name'] . ' ' . ($s['father_name'] ?? ''));
+
+        $groupVal = $groupBy === 'mandal' ? $s['standard'] : $s['mandal_name'];
+        
+        $pdf->Cell($w[0], 6, '#' . $counter, 1, 0, 'C');
+        $pdf->Cell($w[1], 6, substr($fullName, 0, 45), 1, 0, 'L');
+        $pdf->Cell($w[2], 6, substr($groupVal, 0, 25), 1, 0, 'L');
+        $pdf->Cell($w[3], 6, $s['percentage'] . '%', 1, 0, 'C');
+        $pdf->Cell($w[4], 6, $s['rank'] ?: '-', 1, 1, 'C');
+        $counter++;
+    }
+    $pdf->Ln(4);
+}
+
+$pdf->Output('D', 'Ranked_Student_List_' . date('Y-m-d') . '.pdf');

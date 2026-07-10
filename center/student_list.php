@@ -127,7 +127,8 @@ foreach($students as $s) {
                     <table class="data-table" style="box-shadow: none; border-radius: 0;">
                         <thead>
                             <tr>
-                                <th style="width: 40%;">Student Name</th>
+                                <th style="width: 5%; text-align: center;">#</th>
+                                <th style="width: 35%;">Student Name</th>
                                 <th><?php echo $groupBy === 'mandal' ? 'Standard' : 'Mandal'; ?></th>
                                 <th>% / CGPA</th>
                                 <th>Assigned Rank</th>
@@ -138,6 +139,7 @@ foreach($students as $s) {
                             $counter = 1;
                             foreach($stdStudents as $s): ?>
                             <tr>
+                                <td style="text-align: center; font-weight: 600; color: #64748b;"><?php echo $counter; ?></td>
                                 <td>
                                     <?php if($groupBy === 'std' && $counter <= 3): ?>
                                         <span class="rank-medal rank-<?php echo $counter; ?>"><?php echo $counter; ?></span>

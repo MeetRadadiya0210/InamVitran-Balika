@@ -31,121 +31,174 @@ $total_forms = $pdo->query("SELECT COUNT(*) FROM forms WHERE is_archived = 0")->
             ?>
                 <header>
                     <h1>Applicant Details</h1>
-                    <a href="?vol_id=<?php echo $details['volunteer_id']; ?>" class="btn" style="background: #e2e8f0;">Back to List</a>
+                    <div style="display: flex; gap: 10px;">
+                        <button id="editBtn" onclick="toggleEditMode()" class="btn" style="background: var(--primary); color: white; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><i class="fas fa-edit"></i> Edit Details</button>
+                        <a href="?vol_id=<?php echo $details['volunteer_id']; ?>" class="btn" style="background: #e2e8f0;">Back to List</a>
+                    </div>
                 </header>
                 
-                <div class="stat-card detail-view-card">
-                    <div class="details-grid">
-                        <!-- Group 1: Personal -->
-                        <div>
-                            <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
-                                <i class="fas fa-user-circle"></i> Personal Info
-                            </h4>
-                            <div style="display: grid; gap: 0.8rem;">
-                                <p><strong>Full Name:</strong> <?php echo h($details['applicant_name']); ?></p>
-                                <p><strong>Father Name:</strong> <?php echo h($details['father_name']); ?></p>
-                                <p><strong>Mother Name:</strong> <?php echo h($details['mother_name']); ?></p>
-                                <p><strong>Mobile:</strong> <span style="color: var(--primary); font-weight: 700;"><?php echo h($details['mobile']); ?></span></p>
-                                <p><strong>Date of Birth:</strong> <?php echo $details['dob'] ? date('d M Y', strtotime($details['dob'])) : 'N/A'; ?></p>
-                                <p><strong>Gender:</strong> <?php echo h($details['gender']); ?></p>
-                            </div>
-                        </div>
-
-                        <!-- Group 2: Education -->
-                        <div>
-                            <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
-                                <i class="fas fa-graduation-cap"></i> Academic Info
-                            </h4>
-                            <div style="display: grid; gap: 0.8rem;">
-                                <p><strong>School Name:</strong> <?php echo h($details['school_name']); ?></p>
-                                <p><strong>Standard:</strong> <?php echo h($details['standard']); ?></p>
-                                <p><strong>Percentage:</strong> <?php echo h($details['percentage']); ?>%</p>
-                                <p><strong>Grade:</strong> <?php echo h($details['grade']); ?></p>
-                                <p><strong>Rank:</strong> <span class="badge badge-success"><?php echo h($details['rank']); ?></span></p>
-                            </div>
-                        </div>
-
-                        <!-- Group 3: SMVS & Location -->
-                        <div>
-                            <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
-                                <i class="fas fa-map-marker-alt"></i> SMVS & Location
-                            </h4>
-                            <div style="display: grid; gap: 0.8rem;">
-                                <p><strong>Center:</strong> <?php echo h($details['center_name']); ?></p>
-                                <p><strong>Volunteer:</strong> <?php echo h($details['v_name']); ?></p>
-                                <p><strong>Mandal Name:</strong> <?php echo h($details['mandal_name']); ?></p>
-                                <p><strong>Sabha Type:</strong> <?php echo h($details['sabha_type']); ?></p>
-                                <p><strong>Contact Area:</strong> <?php echo h($details['contact_area']); ?></p>
-                            </div>
-                        </div>
-
-                        <!-- Group 4: Member IDs -->
-                        <div style="grid-column: span 1;">
-                            <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
-                                <i class="fas fa-id-card"></i> Member Details
-                            </h4>
-                            <div style="display: grid; gap: 0.8rem;">
-                                <p><strong>Child Member ID:</strong> <?php echo h($details['child_member_id']); ?></p>
-                                <p><strong>Father Member ID:</strong> <?php echo h($details['father_member_id']); ?></p>
-                                <p><strong>Mother Member ID:</strong> <?php echo h($details['mother_member_id']); ?></p>
-                                <p><strong>Father DOB:</strong> <?php echo $details['father_dob'] ? date('d M Y', strtotime($details['father_dob'])) : 'N/A'; ?></p>
-                                <p><strong>Mother DOB:</strong> <?php echo $details['mother_dob'] ? date('d M Y', strtotime($details['mother_dob'])) : 'N/A'; ?></p>
-                            </div>
-                        </div>
-
-                        <!-- Group 5: Address & Remarks -->
-                        <div style="grid-column: 1 / -1; border-top: 2px dashed #e2e8f0; padding-top: 2rem; margin-top: 1.5rem;">
-                            <div class="details-subgrid">
-                                <div style="background: #f8fafc; padding: 1.8rem; border-radius: 16px; border-left: 5px solid var(--accent); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-                                    <h4 style="color: var(--primary); margin: 0 0 1rem 0; font-family: 'Outfit'; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-                                        <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i> Full Address
-                                    </h4>
-                                    <p style="line-height: 1.6; color: #334155; font-size: 1.05rem; font-weight: 500; margin: 0;">
-                                        <?php echo h($details['address']) ?: 'No address provided'; ?>
-                                    </p>
-                                </div>
-                                <div style="background: #fffbeb; padding: 1.8rem; border-radius: 16px; border-left: 5px solid #f59e0b; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-                                    <h4 style="color: #b45309; margin: 0 0 1rem 0; font-family: 'Outfit'; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-                                        <i class="fas fa-comment-dots" style="color: #f59e0b;"></i> Remarks / Notes
-                                    </h4>
-                                    <p style="line-height: 1.6; color: #451a03; font-size: 1.05rem; font-weight: 500; margin: 0;">
-                                        <?php echo h($details['remarks']) ?: 'No remarks'; ?>
-                                    </p>
+                <form id="editForm" onsubmit="saveDetails(event)">
+                    <input type="hidden" name="form_id" value="<?php echo $details['id']; ?>">
+                    <div class="stat-card detail-view-card">
+                        <div class="details-grid">
+                            <!-- Group 1: Personal -->
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
+                                    <i class="fas fa-user-circle"></i> Personal Info
+                                </h4>
+                                <div style="display: grid; gap: 0.8rem;">
+                                    <p><strong>Full Name:</strong> <span class="editable" data-name="applicant_name"><?php echo h($details['applicant_name']); ?></span></p>
+                                    <p><strong>Father Name:</strong> <span class="editable" data-name="father_name"><?php echo h($details['father_name']); ?></span></p>
+                                    <p><strong>Mother Name:</strong> <span class="editable" data-name="mother_name"><?php echo h($details['mother_name']); ?></span></p>
+                                    <p><strong>Mobile:</strong> <span class="editable" data-name="mobile" style="color: var(--primary); font-weight: 700;"><?php echo h($details['mobile']); ?></span></p>
+                                    <p><strong>Date of Birth:</strong> <span class="editable" data-type="date" data-name="dob"><?php echo $details['dob'] ? date('Y-m-d', strtotime($details['dob'])) : ''; ?></span></p>
+                                    <p><strong>Gender:</strong> <span class="editable" data-name="gender"><?php echo h($details['gender']); ?></span></p>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Form Action Buttons -->
-                        <div style="grid-column: 1 / -1; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #f1f5f9;">
-                            <?php if ($details['status'] === 'pending'): ?>
-                                <div style="max-width: 600px; margin: 0 auto;">
-                                    <h4 style="margin-bottom: 1rem; color: var(--primary);">Reviewer's Note / Rejection Reason</h4>
-                                    <textarea id="rejectionReason" class="form-control" rows="3" placeholder="Enter reason if rejecting, or a note for the volunteer..." style="width: 100%; border-radius: 12px; border: 2px solid #e2e8f0; padding: 1rem; margin-bottom: 1.5rem;"></textarea>
-                                    
-                                    <div style="display: flex; justify-content: center; gap: 1.5rem;">
-                                        <button onclick="updateStatus(<?php echo $details['id']; ?>, 'approved')" class="btn btn-primary" style="background: var(--success); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); padding: 15px 40px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700;">
-                                            <i class="fas fa-check-circle"></i> Approve Form
-                                        </button>
-                                        <button onclick="updateStatus(<?php echo $details['id']; ?>, 'rejected')" class="btn btn-primary" style="background: var(--danger); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); padding: 15px 40px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700;">
-                                            <i class="fas fa-times-circle"></i> Reject Form
-                                        </button>
+                            <!-- Group 2: Education -->
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
+                                    <i class="fas fa-graduation-cap"></i> Academic Info
+                                </h4>
+                                <div style="display: grid; gap: 0.8rem;">
+                                    <p><strong>School Name:</strong> <span class="editable" data-name="school_name"><?php echo h($details['school_name']); ?></span></p>
+                                    <p><strong>Standard:</strong> <span class="editable" data-name="standard"><?php echo h($details['standard']); ?></span></p>
+                                    <p><strong>Percentage:</strong> <span class="editable" data-name="percentage"><?php echo h($details['percentage']); ?></span>%</p>
+                                    <p><strong>Grade:</strong> <span class="editable" data-name="grade"><?php echo h($details['grade']); ?></span></p>
+                                    <p><strong>Rank:</strong> <span class="editable badge badge-success" data-name="rank"><?php echo h($details['rank']); ?></span></p>
+                                </div>
+                            </div>
+
+                            <!-- Group 3: SMVS & Location -->
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
+                                    <i class="fas fa-map-marker-alt"></i> SMVS & Location
+                                </h4>
+                                <div style="display: grid; gap: 0.8rem;">
+                                    <p><strong>Center:</strong> <?php echo h($details['center_name']); ?></p>
+                                    <p><strong>Volunteer:</strong> <?php echo h($details['v_name']); ?></p>
+                                    <p><strong>Mandal Name:</strong> <span class="editable" data-name="mandal_name"><?php echo h($details['mandal_name']); ?></span></p>
+                                    <p><strong>Sabha Type:</strong> <span class="editable" data-name="sabha_type"><?php echo h($details['sabha_type']); ?></span></p>
+                                    <p><strong>Contact Area:</strong> <span class="editable" data-name="contact_area"><?php echo h($details['contact_area']); ?></span></p>
+                                </div>
+                            </div>
+
+                            <!-- Group 4: Member IDs -->
+                            <div style="grid-column: span 1;">
+                                <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-family: 'Outfit'; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem;">
+                                    <i class="fas fa-id-card"></i> Member Details
+                                </h4>
+                                <div style="display: grid; gap: 0.8rem;">
+                                    <p><strong>Child Member ID:</strong> <span class="editable" data-name="child_member_id"><?php echo h($details['child_member_id']); ?></span></p>
+                                    <p><strong>Father Member ID:</strong> <span class="editable" data-name="father_member_id"><?php echo h($details['father_member_id']); ?></span></p>
+                                    <p><strong>Mother Member ID:</strong> <span class="editable" data-name="mother_member_id"><?php echo h($details['mother_member_id']); ?></span></p>
+                                    <p><strong>Father DOB:</strong> <span class="editable" data-type="date" data-name="father_dob"><?php echo $details['father_dob'] ? date('Y-m-d', strtotime($details['father_dob'])) : ''; ?></span></p>
+                                    <p><strong>Mother DOB:</strong> <span class="editable" data-type="date" data-name="mother_dob"><?php echo $details['mother_dob'] ? date('Y-m-d', strtotime($details['mother_dob'])) : ''; ?></span></p>
+                                </div>
+                            </div>
+
+                            <!-- Group 5: Address & Remarks -->
+                            <div style="grid-column: 1 / -1; border-top: 2px dashed #e2e8f0; padding-top: 2rem; margin-top: 1.5rem;">
+                                <div class="details-subgrid">
+                                    <div style="background: #f8fafc; padding: 1.8rem; border-radius: 16px; border-left: 5px solid var(--accent); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+                                        <h4 style="color: var(--primary); margin: 0 0 1rem 0; font-family: 'Outfit'; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                                            <i class="fas fa-map-marked-alt" style="color: var(--accent);"></i> Full Address
+                                        </h4>
+                                        <p style="line-height: 1.6; color: #334155; font-size: 1.05rem; font-weight: 500; margin: 0;">
+                                            <span class="editable" data-type="textarea" data-name="address"><?php echo h($details['address']) ?: ''; ?></span>
+                                        </p>
+                                    </div>
+                                    <div style="background: #fffbeb; padding: 1.8rem; border-radius: 16px; border-left: 5px solid #f59e0b; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+                                        <h4 style="color: #b45309; margin: 0 0 1rem 0; font-family: 'Outfit'; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                                            <i class="fas fa-comment-dots" style="color: #f59e0b;"></i> Remarks / Notes
+                                        </h4>
+                                        <p style="line-height: 1.6; color: #451a03; font-size: 1.05rem; font-weight: 500; margin: 0;">
+                                            <span class="editable" data-type="textarea" data-name="remarks"><?php echo h($details['remarks']) ?: ''; ?></span>
+                                        </p>
                                     </div>
                                 </div>
-                            <?php else: ?>
-                                <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                                    <span class="badge <?php echo $details['status'] === 'approved' ? 'badge-success' : 'badge-danger'; ?>" style="font-size: 1.2rem; padding: 10px 30px;">
-                                        <?php echo strtoupper($details['status']); ?>
-                                    </span>
-                                    <?php if ($details['status'] === 'rejected'): ?>
-                                        <p style="color: var(--danger); font-weight: 600; background: #fff1f2; padding: 1rem 2rem; border-radius: 8px; border: 1px solid #fda4af;">
-                                            <strong>Reason:</strong> <?php echo h($details['rejection_reason']); ?>
-                                        </p>
-                                    <?php endif; ?>
-                                </div>
-                            <?php endif; ?>
+                            </div>
+
+                            <!-- Save Button Container (Hidden initially) -->
+                            <div id="saveBtnContainer" style="grid-column: 1 / -1; margin-top: 2rem; text-align: center; display: none;">
+                                <button type="submit" class="btn btn-primary" style="background: var(--success); padding: 12px 30px; font-size: 1.1rem; border-radius: 12px; border: none; cursor: pointer; font-weight: 700;"><i class="fas fa-save"></i> Save Changes</button>
+                                <button type="button" onclick="window.location.reload()" class="btn" style="background: #e2e8f0; color: #475569; padding: 12px 30px; font-size: 1.1rem; border-radius: 12px; border: none; cursor: pointer; font-weight: 700; margin-left: 10px;">Cancel</button>
+                            </div>
+
+                            <!-- Form Action Buttons -->
+                            <div id="actionBtnsContainer" style="grid-column: 1 / -1; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #f1f5f9;">
+                                <?php if ($details['status'] === 'pending'): ?>
+                                    <div style="max-width: 600px; margin: 0 auto;">
+                                        <h4 style="margin-bottom: 1rem; color: var(--primary);">Reviewer's Note / Rejection Reason</h4>
+                                        <textarea id="rejectionReason" class="form-control" rows="3" placeholder="Enter reason if rejecting, or a note for the volunteer..." style="width: 100%; border-radius: 12px; border: 2px solid #e2e8f0; padding: 1rem; margin-bottom: 1.5rem;"></textarea>
+                                        
+                                        <div style="display: flex; justify-content: center; gap: 1.5rem;">
+                                            <button type="button" onclick="updateStatus(<?php echo $details['id']; ?>, 'approved')" class="btn btn-primary" style="background: var(--success); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); padding: 15px 40px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700;">
+                                                <i class="fas fa-check-circle"></i> Approve Form
+                                            </button>
+                                            <button type="button" onclick="updateStatus(<?php echo $details['id']; ?>, 'rejected')" class="btn btn-primary" style="background: var(--danger); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); padding: 15px 40px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700;">
+                                                <i class="fas fa-times-circle"></i> Reject Form
+                                            </button>
+                                        </div>
+                                    </div>
+                                <?php else: ?>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                        <span class="badge <?php echo $details['status'] === 'approved' ? 'badge-success' : 'badge-danger'; ?>" style="font-size: 1.2rem; padding: 10px 30px;">
+                                            <?php echo strtoupper($details['status']); ?>
+                                        </span>
+                                        <?php if ($details['status'] === 'rejected'): ?>
+                                            <p style="color: var(--danger); font-weight: 600; background: #fff1f2; padding: 1rem 2rem; border-radius: 8px; border: 1px solid #fda4af;">
+                                                <strong>Reason:</strong> <?php echo h($details['rejection_reason']); ?>
+                                            </p>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </form>
+
+                <script>
+                    let isEditMode = false;
+                    
+                    function toggleEditMode() {
+                        isEditMode = true;
+                        document.getElementById('editBtn').style.display = 'none';
+                        document.getElementById('actionBtnsContainer').style.display = 'none';
+                        document.getElementById('saveBtnContainer').style.display = 'block';
+                        
+                        document.querySelectorAll('.editable').forEach(span => {
+                            const value = span.innerText.replace('%', '');
+                            const name = span.getAttribute('data-name');
+                            const type = span.getAttribute('data-type') || 'text';
+                            
+                            if (type === 'textarea') {
+                                span.innerHTML = `<textarea name="${name}" class="form-control" style="width:100%; border-radius:8px; border:1px solid #cbd5e1; padding:8px;">${value}</textarea>`;
+                            } else if (type === 'date') {
+                                span.innerHTML = `<input type="date" name="${name}" value="${value}" class="form-control" style="width:100%; border-radius:8px; border:1px solid #cbd5e1; padding:8px;">`;
+                            } else {
+                                span.innerHTML = `<input type="text" name="${name}" value="${value === 'N/A' ? '' : value}" class="form-control" style="width:100%; border-radius:8px; border:1px solid #cbd5e1; padding:8px;">`;
+                            }
+                            span.classList.remove('badge', 'badge-success');
+                        });
+                    }
+                    
+                    async function saveDetails(e) {
+                        e.preventDefault();
+                        const formData = new FormData(e.target);
+                        try {
+                            const res = await fetch('../api/update_form_details.php', { method: 'POST', body: formData });
+                            const data = await res.json();
+                            if (data.success) {
+                                location.reload();
+                            } else {
+                                alert(data.message);
+                            }
+                        } catch (err) {
+                            alert('Failed to save details.');
+                        }
+                    }
 
                 <script>
                     async function updateStatus(formId, status) {
@@ -166,7 +219,16 @@ $total_forms = $pdo->query("SELECT COUNT(*) FROM forms WHERE is_archived = 0")->
                         try {
                             const res = await fetch('../api/update_form_status.php', { method: 'POST', body: formData });
                             const data = await res.json();
-                            if (data.success) location.reload(); else alert(data.message);
+                            if (data.success) {
+                                if (status === 'approved') {
+                                    const tokenData = new FormData();
+                                    tokenData.append('form_id', formId);
+                                    await fetch('../api/generate_token.php', { method: 'POST', body: tokenData });
+                                }
+                                location.reload();
+                            } else {
+                                alert(data.message);
+                            }
                         } catch (e) {
                             alert('Request failed');
                         }

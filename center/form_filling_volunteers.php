@@ -93,8 +93,11 @@ $existing_mandals = $pdo->query("SELECT DISTINCT mandal_name FROM forms WHERE ma
                     <input type="text" name="username" class="form-control" placeholder="Create username" required>
                 </div>
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Create password" required>
+                    <label style="font-weight: 600; color: #475569; margin-bottom: 8px; display: block;">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" name="password" id="addVolPass" class="form-control" style="padding-right: 40px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Create password" required>
+                        <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;" onclick="togglePassword('addVolPass', this)"></i>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Phone Number</label>
@@ -127,8 +130,11 @@ $existing_mandals = $pdo->query("SELECT DISTINCT mandal_name FROM forms WHERE ma
                     <input type="text" name="username" id="edit_username" class="form-control" required>
                 </div>
                 <div class="form-group">
-                    <label>New Password (Leave blank to keep same)</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter new password">
+                    <label style="font-weight: 600; color: #475569; margin-bottom: 8px; display: block;">New Password (Leave blank to keep same)</label>
+                    <div style="position: relative;">
+                        <input type="password" name="password" id="editVolPass" class="form-control" style="padding-right: 40px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Enter new password">
+                        <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;" onclick="togglePassword('editVolPass', this)"></i>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Phone Number</label>
@@ -158,6 +164,21 @@ $existing_mandals = $pdo->query("SELECT DISTINCT mandal_name FROM forms WHERE ma
     <script>
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function togglePassword(fieldId, icon) {
+            const field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                icon.style.color = 'var(--primary)';
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                icon.style.color = '#94a3b8';
+            }
+        }
 
         function editVol(vol) {
             document.getElementById('edit_id').value = vol.id;

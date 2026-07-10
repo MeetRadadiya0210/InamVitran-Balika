@@ -24,28 +24,36 @@ $assigned_mandal = $volStmt->fetchColumn() ?: '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $address = trim($_POST['address'] ?? '');
-        $address2 = trim($_POST['address2'] ?? '');
-        $address3 = trim($_POST['address3'] ?? '');
+        $formatName = function($str) {
+            return ucwords(strtolower(trim($str)));
+        };
+
+        $address = $formatName($_POST['address'] ?? '');
+        $address2 = $formatName($_POST['address2'] ?? '');
+        $address3 = $formatName($_POST['address3'] ?? '');
         $full_address = $address . ($address2 ? ', ' . $address2 : '') . ($address3 ? ', ' . $address3 : '');
+        $full_address = trim(trim($full_address, ', '));
+
+        $applicant_name = $formatName($_POST['applicant_name']) . ' ' . $formatName($_POST['father_name_only'] ?? '') . ' ' . $formatName($_POST['surname'] ?? '');
+        $applicant_name = trim(preg_replace('/\s+/', ' ', $applicant_name));
 
         $stmt = $pdo->prepare("INSERT INTO forms (volunteer_id, center_id, applicant_name, father_name, mother_name, dob, gender, mobile, mother_mobile, address, mandal_name, sabha_type, standard, school_name, percentage, grade, rank, mother_dob, father_dob, child_member_id, father_member_id, mother_member_id, contact_area, remarks) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         
         $stmt->execute([
             $_SESSION['user_id'],
             $_SESSION['center_id'],
-            $_POST['applicant_name'] . ' ' . ($_POST['father_name_only'] ?? '') . ' ' . ($_POST['surname'] ?? ''),
-            $_POST['father_name'],
-            $_POST['mother_name'],
+            $applicant_name,
+            $formatName($_POST['father_name']),
+            $formatName($_POST['mother_name']),
             $_POST['dob'],
             $_POST['gender'],
             $_POST['mobile'],
             $_POST['mother_mobile'] ?? '',
             $full_address,
-            $_POST['mandal_name'],
+            $formatName($_POST['mandal_name']),
             $_POST['sabha_type'],
             $_POST['standard'],
-            $_POST['school_name'],
+            $formatName($_POST['school_name']),
             str_replace('%', '', trim($_POST['percentage'] ?? '')),
             $_POST['grade'] ?? '',
             $_POST['rank'] ?? '',
@@ -54,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_POST['child_member_id'] ?? '',
             $_POST['father_member_id'] ?? '',
             $_POST['mother_member_id'] ?? '',
-            $_POST['contact_area'] ?? '',
+            $formatName($_POST['contact_area'] ?? ''),
             $_POST['remarks'] ?? ''
         ]);
         $msg = 'Form submitted successfully!';
@@ -213,9 +221,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td colspan="2">
                             <div class="field-label">Student's Full Name:</div>
                             <div style="display: flex; gap: 10px;">
-                                <input type="text" name="applicant_name" placeholder="First Name" required style="flex: 1;">
-                                <input type="text" name="father_name_only" placeholder="Father's Name" style="flex: 1;">
-                                <input type="text" name="surname" placeholder="Surname" style="flex: 1;">
+                                <input type="text" name="applicant_name" placeholder="First Name" required pattern="[A-Za-z\s]+" title="Please write in English only" style="flex: 1;">
+                                <input type="text" name="father_name_only" placeholder="Father's Name" pattern="[A-Za-z\s]+" title="Please write in English only" style="flex: 1;">
+                                <input type="text" name="surname" placeholder="Surname" pattern="[A-Za-z\s]+" title="Please write in English only" style="flex: 1;">
                             </div>
                         </td>
                     </tr>
@@ -223,11 +231,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td class="field-num">(2)</td>
                         <td>
                             <div class="field-label">Father's Full Name:</div>
-                            <input type="text" name="father_name" required>
+                            <input type="text" name="father_name" required pattern="[A-Za-z\s]+" title="Please write in English only">
                         </td>
                         <td>
                             <div class="field-label">Mother's Full Name:</div>
-                            <input type="text" name="mother_name">
+                            <input type="text" name="mother_name" pattern="[A-Za-z\s]+" title="Please write in English only">
                         </td>
                     </tr>
                     <tr>
@@ -370,7 +378,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.querySelector('form');
-        const storageKey = 'inam_vitran_form_draft';
+        const storageKey = 'inam_vitran_form_draft_<?php echo $_SESSION['user_id']; ?>';
 
         // 1. Restore saved form draft on page load
         const savedData = localStorage.getItem(storageKey);
@@ -378,6 +386,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 const data = JSON.parse(savedData);
                 Object.keys(data).forEach(key => {
+                    if (key === 'mandal_name') return;
                     const elements = form.elements[key];
                     if (elements) {
                         if (elements.length && elements[0].type === 'radio') {
@@ -409,7 +418,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             formData.forEach((value, key) => {
                 const element = form.elements[key];
-                if (element && element.type !== 'password') {
+                if (element && element.type !== 'password' && key !== 'mandal_name') {
                     data[key] = value;
                 }
             });

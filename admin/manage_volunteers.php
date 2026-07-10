@@ -129,8 +129,11 @@ $volunteers = $pdo->query("SELECT v.*, c.center_name
                     <input type="text" name="username" class="form-control" placeholder="Username" required>
                 </div>
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    <label style="font-weight: 600; color: #475569; margin-bottom: 8px; display: block;">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" name="password" id="addVolPass" class="form-control" style="padding-right: 40px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Password" required>
+                        <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;" onclick="togglePassword('addVolPass', this)"></i>
+                    </div>
                 </div>
                 <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
                     <button type="submit" class="btn btn-primary" style="flex: 2;">Create Volunteer</button>
@@ -165,8 +168,11 @@ $volunteers = $pdo->query("SELECT v.*, c.center_name
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>New Password (Leave blank to keep same)</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter new password">
+                    <label style="font-weight: 600; color: #475569; margin-bottom: 8px; display: block;">New Password (Leave blank to keep same)</label>
+                    <div style="position: relative;">
+                        <input type="password" name="password" id="editVolPass" class="form-control" style="padding-right: 40px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Enter new password">
+                        <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;" onclick="togglePassword('editVolPass', this)"></i>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Status</label>
@@ -186,6 +192,21 @@ $volunteers = $pdo->query("SELECT v.*, c.center_name
     <script>
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function togglePassword(fieldId, icon) {
+            const field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                icon.style.color = 'var(--primary)';
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                icon.style.color = '#94a3b8';
+            }
+        }
 
         function editVol(vol) {
             document.getElementById('edit_id').value = vol.id;

@@ -52,7 +52,7 @@ if ($status_filter === 'approved') {
 } elseif ($status_filter === 'pending') {
     $query .= " AND f.status = 'pending'";
 } elseif ($status_filter === 'rejected') {
-    $query .= " AND (f.status = 'rejected' OR (f.status = 'pending' AND f.resubmit_count > 0))";
+    $query .= " AND f.status = 'rejected'";
 }
 
 // Sort by mandal first, then date

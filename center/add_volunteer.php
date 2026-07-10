@@ -45,7 +45,8 @@ $depts = $pdo->query("SELECT * FROM departments")->fetchAll();
                 <a href="manage_volunteers.php" class="btn" style="background: #e2e8f0;">Back to List</a>
             </header>
 
-            <div class="table-container" style="max-width: 600px; padding: 2rem;">
+            <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 600px; margin: 2rem auto; border: 1px solid #e2e8f0;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary); font-family: 'Outfit', sans-serif; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;"><i class="fas fa-user-plus"></i> Volunteer Details</h2>
                 <?php if($msg): ?><div style="color:red; margin-bottom:1rem;"><?php echo $msg; ?></div><?php endif; ?>
                 <form method="POST">
                     <div class="form-group">
@@ -57,8 +58,11 @@ $depts = $pdo->query("SELECT * FROM departments")->fetchAll();
                         <input type="text" name="username" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                        <label style="font-weight: 600; color: #475569; margin-bottom: 8px; display: block;">Password</label>
+                        <div style="position: relative;">
+                            <input type="password" name="password" id="passwordField" class="form-control" style="padding-right: 40px; border-radius: 8px; border: 1px solid #cbd5e1;" required>
+                            <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8;" onclick="togglePassword('passwordField', this)"></i>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Phone Number</label>
@@ -78,4 +82,20 @@ $depts = $pdo->query("SELECT * FROM departments")->fetchAll();
         </div>
     </div>
 </body>
+<script>
+function togglePassword(fieldId, icon) {
+    const field = document.getElementById(fieldId);
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+        icon.style.color = 'var(--primary)';
+    } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+        icon.style.color = '#94a3b8';
+    }
+}
+</script>
 </html>
