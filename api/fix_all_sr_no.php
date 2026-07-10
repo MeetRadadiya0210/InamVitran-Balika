@@ -1,10 +1,13 @@
 <?php
 require_once '../config/db.php';
-require_once '../includes/auth.php';
 require_once '../includes/functions.php';
 
-// Only admins can run this
-checkAuth(['admin']);
+// Bypass session auth and use a simple secret key
+$secret_key = 'smvs2026';
+if (!isset($_GET['key']) || $_GET['key'] !== $secret_key) {
+    http_response_code(403);
+    die(json_encode(['success' => false, 'message' => 'Unauthorized. Invalid secret key.']));
+}
 
 header('Content-Type: application/json');
 
