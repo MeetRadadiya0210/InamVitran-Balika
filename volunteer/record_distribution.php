@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
             <!-- Tabs Selection -->
             <div class="tabs-header">
                 <button class="tab-btn active" onclick="switchTab('qr')">
-                    <i class="fas fa-search"></i> Token Search
+                    <i class="fas fa-search"></i> SR. NO Search
                 </button>
                 <button class="tab-btn" onclick="switchTab('manual')">
                     <i class="fas fa-gift"></i> Instant Gift
@@ -170,13 +170,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
 
             <!-- Tab 1: Token Search -->
             <div id="qrTab" class="record-container">
-                <h3 style="margin-bottom: 1.5rem; text-align: center; color: var(--primary); font-family: 'Outfit';">Token Search & Distribution</h3>
+                <h3 style="margin-bottom: 1.5rem; text-align: center; color: var(--primary); font-family: 'Outfit';">SR. NO Search & Distribution</h3>
                 
                 <!-- Three-Field Search Layout -->
                 <div class="search-fields-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem; text-align: left;">
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label style="font-weight: 700; font-size: 0.85rem; color: #475569; display: block; margin-bottom: 4px;">Search by Token Number</label>
-                        <input type="text" id="searchToken" class="form-control" placeholder="Enter Token Number (e.g. 201)" style="border-radius: 8px;">
+                        <label style="font-weight: 700; font-size: 0.85rem; color: #475569; display: block; margin-bottom: 4px;">Search by SR. NO</label>
+                        <input type="text" id="searchToken" class="form-control" placeholder="Enter SR. NO (e.g. 201)" style="border-radius: 8px;">
                     </div>
                     
                     <div style="display: flex; align-items: center; justify-content: center; margin: 4px 0;">
@@ -483,7 +483,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
                 await fetchStudentDetails(token, '', '');
             } else {
                 if (!name && !mandal) {
-                    alert('Please enter Token Number OR both Name and Mandal Name.');
+                    alert('Please enter SR. NO OR both Name and Mandal Name.');
                     return;
                 }
                 if (name && !mandal) {
@@ -538,7 +538,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
                                     <div style="font-size: 0.75rem; color: #64748b; font-weight:500;">Mandal: ${st.mandal_name} | Std: ${st.standard}</div>
                                 </div>
                                 <div style="text-align: right;">
-                                    <span class="badge" style="background: var(--primary); color: white; font-weight: 700; font-size:0.75rem; padding: 2px 8px; border-radius:4px;">Token: ${st.token_number}</span>
+                                    <span class="badge" style="background: var(--primary); color: white; font-weight: 700; font-size:0.75rem; padding: 2px 8px; border-radius:4px;">SR. NO: ${st.token_number}</span>
                                     <div style="font-size: 0.75rem; font-weight: 700; color: ${statusColor}; margin-top:2px;">${statusText}</div>
                                 </div>
                             `;
@@ -625,7 +625,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
             const remarks = document.getElementById('distributionRemarks').value;
             
             if (!token) {
-                alert('Invalid Token Number');
+                alert('Invalid SR. NO');
                 return;
             }
 
@@ -739,7 +739,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
                 const data = await res.json();
 
                 if (data.success) {
-                    alert('🎉 Success! Instant Gift Form Approved!\nGenerated Token: ' + data.token + '\nStudent Name: ' + data.name + '\n\nForm is approved and is now Pending distribution. We will load this student details for confirmation.');
+                    alert('🎉 Success! Instant Gift Form Approved!\nGenerated SR. NO: ' + data.token + '\nStudent Name: ' + data.name + '\n\nForm is approved and is now Pending distribution. We will load this student details for confirmation.');
                     document.getElementById('instantGiftForm').reset();
                     
                     // Switch tab back to QR & Manual search view

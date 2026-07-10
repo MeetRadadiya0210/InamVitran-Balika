@@ -122,6 +122,37 @@ function isStandardInRange($standard, $std_range) {
     return true;
 }
 
+// ── Generate SR. NO (Token) ──────────────────────────────
+function getStandardPrefix($standard) {
+    $std = trim((string)$standard);
+    if (strcasecmp($std, 'Balvatika') === 0) return 'BV';
+    if (strcasecmp($std, 'Senior KG') === 0) return 'S.KG';
+    if (strcasecmp($std, 'Junior KG') === 0) return 'J.KG';
+    if (preg_match('/^Std\s+(\d+)$/i', $std, $matches)) return $matches[1];
+    if (preg_match('/^Sem\s+(\d+)$/i', $std, $matches)) return 'SE' . $matches[1];
+    return 'UNK';
+}
+
+function generateSrNo($pdo, $standard) {
+    $prefix = getStandardPrefix($standard);
+    
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE standard = ? AND token_number IS NOT NULL AND token_number != ''");
+    $stmt->execute([$standard]);
+    $count = $stmt->fetchColumn();
+    
+    $seq = intval($count) + 1;
+    
+    while(true) {
+        $sr_no = $prefix . sprintf('%02d', $seq);
+        $check = $pdo->prepare("SELECT 1 FROM forms WHERE token_number = ?");
+        $check->execute([$sr_no]);
+        if (!$check->fetchColumn()) {
+            return $sr_no;
+        }
+        $seq++;
+    }
+}
+
 // ── JSON response helper ─────────────────────────────────
 function jsonResponse($success, $message = '', $data = []) {
     header('Content-Type: application/json');
@@ -130,4 +161,3 @@ function jsonResponse($success, $message = '', $data = []) {
     echo json_encode($response);
     exit;
 }
-?>

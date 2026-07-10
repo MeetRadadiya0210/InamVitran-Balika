@@ -11,7 +11,7 @@ $name = trim($_GET['name'] ?? '');
 $mandal = trim($_GET['mandal'] ?? '');
 
 if (empty($token) && (empty($name) || empty($mandal))) {
-    echo json_encode(['success' => false, 'message' => 'Token number or both Name & Mandal are required']);
+    echo json_encode(['success' => false, 'message' => 'SR. NO or both Name & Mandal are required']);
     exit;
 }
 
