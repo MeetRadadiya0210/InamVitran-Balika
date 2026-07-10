@@ -136,7 +136,7 @@ function getStandardPrefix($standard) {
 function generateSrNo($pdo, $standard) {
     $prefix = getStandardPrefix($standard);
     
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE standard = ? AND token_number IS NOT NULL AND token_number != ''");
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE standard = ? AND status = 'approved'");
     $stmt->execute([$standard]);
     $count = $stmt->fetchColumn();
     

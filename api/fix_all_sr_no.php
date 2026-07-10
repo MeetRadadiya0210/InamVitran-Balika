@@ -14,8 +14,8 @@ header('Content-Type: application/json');
 try {
     $pdo->beginTransaction();
 
-    // Reset all token_numbers to NULL for a clean slate
-    $stmt = $pdo->prepare("UPDATE forms SET token_number = NULL WHERE status = 'approved'");
+    // Reset all token_numbers to NULL for a clean slate for all forms
+    $stmt = $pdo->prepare("UPDATE forms SET token_number = NULL");
     $stmt->execute();
 
     // Get all approved forms ordered by standard and then created_at so older ones get earlier numbers
