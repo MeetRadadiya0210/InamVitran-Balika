@@ -69,7 +69,7 @@ foreach ($data as $row) {
     $grouped[$mandal][] = $row;
 }
 
-$totalCols = 10; // total number of <th> columns
+$totalCols = 14; // total number of <th> columns
 ?>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -117,6 +117,7 @@ $totalCols = 10; // total number of <th> columns
             <!-- Column Headers -->
             <tr>
                 <th width="40">#</th>
+                <th width="100">Student SR. NO</th>
                 <th width="200">Applicant Name</th>
                 <th width="200">Father Name</th>
                 <th width="200">Mother Name</th>
@@ -125,12 +126,16 @@ $totalCols = 10; // total number of <th> columns
                 <th width="150">Father Mobile</th>
                 <th width="120">Father DOB</th>
                 <th width="120">Mother DOB</th>
+                <th width="120">Child ID</th>
+                <th width="120">Mother ID</th>
+                <th width="120">Father ID</th>
                 <th width="350">Address</th>
             </tr>
             <!-- Data Rows -->
             <?php $sr = 1; foreach ($rows as $row): ?>
             <tr>
                 <td><?php echo $sr++; ?></td>
+                <td><?php echo h($row['token_number'] ?: 'N/A'); ?></td>
                 <td><?php echo h($row['applicant_name']); ?></td>
                 <td><?php echo h($row['father_name']); ?></td>
                 <td><?php echo h($row['mother_name']); ?></td>
@@ -139,6 +144,9 @@ $totalCols = 10; // total number of <th> columns
                 <td class="text"><?php echo h($row['mobile']); ?></td>
                 <td class="text"><?php echo h($row['father_dob'] ?: 'N/A'); ?></td>
                 <td class="text"><?php echo h($row['mother_dob'] ?: 'N/A'); ?></td>
+                <td class="text"><?php echo h($row['child_member_id'] ?: 'N/A'); ?></td>
+                <td class="text"><?php echo h($row['mother_member_id'] ?: 'N/A'); ?></td>
+                <td class="text"><?php echo h($row['father_member_id'] ?: 'N/A'); ?></td>
                 <td><?php echo h($row['address']); ?></td>
             </tr>
             <?php endforeach; ?>
