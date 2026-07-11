@@ -263,7 +263,7 @@ $center_name = !empty($data) ? ($data[0]['center_name'] ?? 'All Centers') : ($ro
                     <thead>
                         <tr>
                             <th style="width: 5%">#</th>
-                            <th style="width: 25%">Student Name</th>
+                            <th style="width: 25%">Balika Name</th>
                             <th style="width: 10%; text-align: center;">Percentage</th>
                             <th style="width: 15%">Standard</th>
                             <th style="width: 15%">Mobile</th>

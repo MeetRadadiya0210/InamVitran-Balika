@@ -30,7 +30,7 @@ foreach($students as $s) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ranked Student List | Center</title>
+    <title>Ranked Balika List | Center</title>
     <link rel="stylesheet" href="../assets/css/style.css?v=1.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,7 +80,7 @@ foreach($students as $s) {
         <div class="main-content">
             <header>
                 <div>
-                    <h1>Ranked Student List <span style="font-size: 1.4rem; color: var(--primary); font-weight: 600;">| <?php echo h($_SESSION['full_name']); ?></span></h1>
+                    <h1>Ranked Balika List <span style="font-size: 1.4rem; color: var(--primary); font-weight: 600;">| <?php echo h($_SESSION['full_name']); ?></span></h1>
                     <p style="color: #64748b;">Overview of approved students grouped by <?php echo $groupBy === 'mandal' ? 'Mandal' : 'Standard'; ?> and ranked by performance.</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 15px;">
@@ -114,7 +114,7 @@ foreach($students as $s) {
             <?php if (empty($groupedStudents)): ?>
                 <div class="stat-card" style="text-align: center; padding: 5rem;">
                     <i class="fas fa-user-graduate" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 2rem;"></i>
-                    <h2>No Approved Students</h2>
+                    <h2>No Approved Balikas</h2>
                     <p style="color: var(--secondary);">Once applications are approved, they will appear here.</p>
                 </div>
             <?php else: ?>
@@ -122,13 +122,13 @@ foreach($students as $s) {
                 <div class="std-section">
                     <div class="std-header">
                         <h2><?php echo $groupBy === 'mandal' ? 'Mandal' : 'Standard'; ?>: <?php echo h($std); ?></h2>
-                        <span style="font-size: 0.85rem; opacity: 0.8;"><?php echo count($stdStudents); ?> Students</span>
+                        <span style="font-size: 0.85rem; opacity: 0.8;"><?php echo count($stdStudents); ?> Balikas</span>
                     </div>
                     <table class="data-table" style="box-shadow: none; border-radius: 0;">
                         <thead>
                             <tr>
                                 <th style="width: 5%; text-align: center;">#</th>
-                                <th style="width: 35%;">Student Name</th>
+                                <th style="width: 35%;">Balika Name</th>
                                 <th><?php echo $groupBy === 'mandal' ? 'Standard' : 'Mandal'; ?></th>
                                 <th>% / CGPA</th>
                                 <th>Assigned Rank</th>

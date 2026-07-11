@@ -163,7 +163,7 @@ $total_dist = $pdo->query("SELECT COUNT(*) FROM distribution_records WHERE is_ar
                     <table class="data-table" id="liveFeedTable">
                         <thead>
                             <tr>
-                                <th>Student Name</th>
+                                <th>Balika Name</th>
                                 <th>Token Number</th>
                                 <th>Center Name</th>
                                 <th>Distributed By (Volunteer)</th>

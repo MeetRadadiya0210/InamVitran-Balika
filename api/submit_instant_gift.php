@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mobile = trim($_POST['mobile'] ?? '');
 
         if (empty($applicant_first) || empty($standard) || empty($dob) || empty($mobile)) {
-            echo json_encode(['success' => false, 'message' => 'Please fill in all required fields (Student Name, DOB, Mobile, and Standard)']);
+            echo json_encode(['success' => false, 'message' => 'Please fill in all required fields (Balika Name, DOB, Mobile, and Standard)']);
             exit;
         }
 

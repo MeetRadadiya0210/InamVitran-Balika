@@ -33,7 +33,7 @@ $forms = $stmt->fetchAll();
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Student</th>
+                            <th>Balika</th>
                             <th>Center</th>
                             <th>Volunteer</th>
                             <th>Standard</th>

@@ -64,7 +64,7 @@ $title = ucfirst($statusFilter) . " Applications";
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>Student Name</th>
+                                <th>Balika Name</th>
                                 <th>Volunteer</th>
                                 <th>Standard</th>
                                 <th>Date</th>

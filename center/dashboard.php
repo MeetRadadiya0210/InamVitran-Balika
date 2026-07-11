@@ -103,7 +103,7 @@ if ($allow_volunteer_download === false) $allow_volunteer_download = 1;
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>Student Name</th>
+                                <th>Balika Name</th>
                                 <th>Standard</th>
                                 <th>Status</th>
                             </tr>

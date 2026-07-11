@@ -86,7 +86,7 @@ $recentForms = $pdo->query("SELECT f.*, c.center_name FROM forms f JOIN centers 
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>Student</th>
+                                <th>Balika</th>
                                 <th>Center</th>
                                 <th>Date</th>
                                 <th>Status</th>

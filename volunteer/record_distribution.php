@@ -188,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label style="font-weight: 700; font-size: 0.85rem; color: #475569; display: block; margin-bottom: 4px;">Search by Name</label>
-                            <input type="text" id="searchName" class="form-control" placeholder="Enter Student Name" style="border-radius: 8px;">
+                            <input type="text" id="searchName" class="form-control" placeholder="Enter Balika Name" style="border-radius: 8px;">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label style="font-weight: 700; font-size: 0.85rem; color: #475569; display: block; margin-bottom: 4px;">Search by Mandal Name</label>
@@ -739,7 +739,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['manual_submit'])) {
                 const data = await res.json();
 
                 if (data.success) {
-                    alert('🎉 Success! Instant Gift Form Approved!\nGenerated SR. NO: ' + data.token + '\nStudent Name: ' + data.name + '\n\nForm is approved and is now Pending distribution. We will load this student details for confirmation.');
+                    alert('🎉 Success! Instant Gift Form Approved!\nGenerated SR. NO: ' + data.token + '\nBalika Name: ' + data.name + '\n\nForm is approved and is now Pending distribution. We will load this student details for confirmation.');
                     document.getElementById('instantGiftForm').reset();
                     
                     // Switch tab back to QR & Manual search view

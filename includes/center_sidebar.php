@@ -20,7 +20,7 @@
         <li class="menu-label">Form Filling Dept</li>
         <li><a href="form_filling_volunteers.php?v=1.1" class="<?php echo $currentPage == 'form_filling_volunteers.php' ? 'active' : ''; ?>"><i class="fas fa-user-edit"></i> Balika Sanchalak</a></li>
         <li><a href="form_filling_reports.php?v=1.1" class="<?php echo $currentPage == 'form_filling_reports.php' ? 'active' : ''; ?>"><i class="fas fa-file-alt"></i> Submitted Form</a></li>
-        <li><a href="student_list.php?v=1.1" class="<?php echo $currentPage == 'student_list.php' ? 'active' : ''; ?>"><i class="fas fa-users"></i> Student List</a></li>
+        <li><a href="student_list.php?v=1.1" class="<?php echo $currentPage == 'student_list.php' ? 'active' : ''; ?>"><i class="fas fa-users"></i> Balika List</a></li>
         <li><a href="global_attendance.php?v=1.1" class="<?php echo $currentPage == 'global_attendance.php' ? 'active' : ''; ?>"><i class="fas fa-globe"></i> Global Attendance</a></li>
 
         <li class="menu-label">Distributed Dept</li>

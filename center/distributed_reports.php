@@ -12,7 +12,7 @@ $standard_filter = $_GET['standard'] ?? '';
 $status_filter = $_GET['gift_status'] ?? ''; // 'all', 'distributed', 'pending'
 
 // Fetch stats
-// 1. Total Approved Students
+// 1. Total Approved Balikas
 $totalStmt = $pdo->prepare("SELECT COUNT(*) FROM forms WHERE center_id = ? AND status = 'approved' AND is_archived = 0");
 $totalStmt->execute([$center_id]);
 $total_approved = $totalStmt->fetchColumn();
@@ -208,7 +208,7 @@ $records = $stmt->fetchAll();
                         <i class="fas fa-user-graduate"></i>
                     </div>
                     <div class="stat-info">
-                        <span>Approved Students</span>
+                        <span>Approved Balikas</span>
                         <strong><?php echo $total_approved; ?></strong>
                     </div>
                 </div>
@@ -299,13 +299,13 @@ $records = $stmt->fetchAll();
             <div class="table-container">
                 <div style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
                     <h3 style="font-weight: 700; margin: 0; color: var(--primary);">Distribution Audit Records</h3>
-                    <span style="font-size: 0.85rem; font-weight: 700; color: #64748b;">Showing <?php echo count($records); ?> students</span>
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #64748b;">Showing <?php echo count($records); ?> balikas</span>
                 </div>
                 <div style="overflow-x: auto;">
                     <table class="data-table" style="box-shadow: none; border-radius: 0;">
                         <thead>
                             <tr>
-                                <th>Student Name</th>
+                                <th>Balika Name</th>
                                 <th>Mandal Name</th>
                                 <th>Std</th>
                                 <th>Token Number</th>

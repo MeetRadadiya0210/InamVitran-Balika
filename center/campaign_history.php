@@ -159,7 +159,7 @@ $totalArchivedGA = count($archived_attendance);
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Student Name</th>
+                            <th>Balika Name</th>
                             <th>Standard</th>
                             <th>Mobile</th>
                             <th>Created Date</th>
@@ -305,7 +305,7 @@ $totalArchivedGA = count($archived_attendance);
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                 <div>
-                    <p style="margin: 6px 0;"><strong>Student Name:</strong> <span id="mName"></span></p>
+                    <p style="margin: 6px 0;"><strong>Balika Name:</strong> <span id="mName"></span></p>
                     <p style="margin: 6px 0;"><strong>Father Name:</strong> <span id="mFather"></span></p>
                     <p style="margin: 6px 0;"><strong>Mother Name:</strong> <span id="mMother"></span></p>
                     <p style="margin: 6px 0;"><strong>DOB:</strong> <span id="mDob"></span></p>

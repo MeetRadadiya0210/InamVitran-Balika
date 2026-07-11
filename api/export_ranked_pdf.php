@@ -81,7 +81,7 @@ foreach($groupedStudents as $std => $stdStudents) {
     
     $pdf->Cell($w[0], 6, 'Rank', 1, 0, 'C', true);
     $pdf->Cell($w[1], 6, 'SR. NO', 1, 0, 'C', true);
-    $pdf->Cell($w[2], 6, 'Student Name', 1, 0, 'L', true);
+    $pdf->Cell($w[2], 6, 'Balika Name', 1, 0, 'L', true);
     $pdf->Cell($w[3], 6, ($groupBy === 'mandal' ? 'Standard' : 'Mandal Name'), 1, 0, 'L', true);
     $pdf->Cell($w[4], 6, 'Percentage', 1, 0, 'C', true);
     $pdf->Cell($w[5], 6, 'Assigned', 1, 1, 'C', true);
