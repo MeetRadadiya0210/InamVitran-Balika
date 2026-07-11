@@ -51,7 +51,7 @@ $headers = array_map(function($h) {
 // Find column indices
 $idIndex = array_search('record id', $headers);
 $sourceIndex = array_search('source', $headers);
-$childIdIndex = array_search('child smvs id', $headers);
+$childIdIndex = array_search('balika smvs id', $headers);
 $motherIdIndex = array_search('mother smvs id', $headers);
 $fatherIdIndex = array_search('father smvs id', $headers);
 
