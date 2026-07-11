@@ -36,7 +36,7 @@ try {
         LEFT JOIN volunteers v ON f.volunteer_id = v.id
         WHERE f.status = 'approved'
         UNION
-        SELECT ga.id as record_id, 'manual' as source, ga.mandal_name, v.full_name as volunteer_name, ga.child_name, ga.mother_name, ga.father_name, ga.child_smvs_id, ga.mother_smvs_id, ga.father_smvs_id, ga.status
+        SELECT ga.id as record_id, 'manual' as source, ga.mandal_name, v.full_name as volunteer_name, ga.child_name, ga.mother_name, ga.father_name, ga.child_smvs_id, ga.mother_smvs_id, ga.father_smvs_id, 'approved' as status
         FROM global_attendance ga
         LEFT JOIN volunteers v ON ga.volunteer_id = v.id
     ";

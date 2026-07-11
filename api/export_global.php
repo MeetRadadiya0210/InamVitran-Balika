@@ -87,23 +87,14 @@ require_once '../includes/SimpleXLSXGen.php';
 $headers = [
     "Record ID",
     "Source",
-    "Mandal Name",
-    "Center",
     "Volunteer Name",
     "Child Name",
-    "Mother Name",
     "Father Name",
+    "Mother Name",
     "Child SMVS ID",
     "Mother SMVS ID",
-    "Father SMVS ID",
-    "Created At"
+    "Father SMVS ID"
 ];
-
-if (!$is_admin) {
-    // Remove Center column if not admin
-    unset($headers[3]);
-    $headers = array_values($headers);
-}
 
 // Make header row bold and colored
 $headerRow = [];
@@ -115,27 +106,17 @@ $excelData = [];
 $excelData[] = $headerRow;
 
 foreach ($records as $row) {
-    $excelRow = [
+    $excelData[] = [
         $row['record_id'],
         $row['source'],
-        $row['mandal_name'] ?? '',
-        $row['center_name'] ?? '',
         $row['volunteer_name'] ?? '',
         $row['child_name'] ?? '',
-        $row['mother_name'] ?? '',
         $row['father_name'] ?? '',
+        $row['mother_name'] ?? '',
         $row['child_smvs_id'] ?? '',
         $row['mother_smvs_id'] ?? '',
-        $row['father_smvs_id'] ?? '',
-        $row['created_at'] ?? ''
+        $row['father_smvs_id'] ?? ''
     ];
-    
-    if (!$is_admin) {
-        unset($excelRow[3]);
-        $excelRow = array_values($excelRow);
-    }
-    
-    $excelData[] = $excelRow;
 }
 
 $xlsx = \Shuchkin\SimpleXLSXGen::fromArray($excelData);
