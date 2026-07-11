@@ -69,7 +69,7 @@ foreach ($data as $row) {
     $grouped[$mandal][] = $row;
 }
 
-$totalCols = 14; // total number of <th> columns
+$totalCols = 16; // total number of <th> columns
 ?>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -126,10 +126,12 @@ $totalCols = 14; // total number of <th> columns
                 <th width="150">Father Mobile</th>
                 <th width="120">Father DOB</th>
                 <th width="120">Mother DOB</th>
-                <th width="120">Child ID</th>
-                <th width="120">Mother ID</th>
-                <th width="120">Father ID</th>
                 <th width="350">Address</th>
+                <th width="120">Child SMVS ID</th>
+                <th width="120">Mother SMVS ID</th>
+                <th width="120">Father SMVS ID</th>
+                <th width="100">Record ID</th>
+                <th width="100">Source</th>
             </tr>
             <!-- Data Rows -->
             <?php $sr = 1; foreach ($rows as $row): ?>
@@ -144,10 +146,12 @@ $totalCols = 14; // total number of <th> columns
                 <td class="text"><?php echo h($row['mobile']); ?></td>
                 <td class="text"><?php echo h($row['father_dob'] ?: 'N/A'); ?></td>
                 <td class="text"><?php echo h($row['mother_dob'] ?: 'N/A'); ?></td>
+                <td><?php echo h($row['address']); ?></td>
                 <td class="text"><?php echo h($row['child_member_id'] ?: 'N/A'); ?></td>
                 <td class="text"><?php echo h($row['mother_member_id'] ?: 'N/A'); ?></td>
                 <td class="text"><?php echo h($row['father_member_id'] ?: 'N/A'); ?></td>
-                <td><?php echo h($row['address']); ?></td>
+                <td class="text"><?php echo $row['id']; ?></td>
+                <td>form</td>
             </tr>
             <?php endforeach; ?>
             <!-- Spacer row between mandals -->
