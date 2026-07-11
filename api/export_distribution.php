@@ -60,7 +60,7 @@ $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <table border="1">
         <thead>
             <tr>
-                <th width="200">Applicant Name</th>
+                <th width="200">Balika Name</th>
                 <th width="150">Item Name</th>
                 <th width="100">Status</th>
                 <th width="150">Center Name</th>

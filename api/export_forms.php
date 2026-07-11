@@ -127,9 +127,9 @@ $totalCols = 16; // total number of <th> columns
                 <th width="120">Father DOB</th>
                 <th width="120">Mother DOB</th>
                 <th width="350">Address</th>
-                <th width="120">Balika SMVS ID</th>
-                <th width="120">Mother SMVS ID</th>
-                <th width="120">Father SMVS ID</th>
+                <th width="120">Balika ID</th>
+                <th width="120">Mother ID</th>
+                <th width="120">Father ID</th>
                 <th width="100">Record ID</th>
                 <th width="100">Source</th>
             </tr>

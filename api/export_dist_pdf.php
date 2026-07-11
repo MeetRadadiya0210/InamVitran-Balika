@@ -111,7 +111,7 @@ if ($role === 'center') {
     <table>
         <thead>
             <tr>
-                <th style="width: 25%;">Student Name</th>
+                <th style="width: 25%;">Balika Name</th>
                 <th style="width: 20%;">Mandal Name</th>
                 <th style="width: 10%;">Std</th>
                 <th style="width: 15%;">Token Number</th>

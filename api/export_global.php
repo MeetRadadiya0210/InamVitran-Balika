@@ -91,9 +91,9 @@ $headers = [
     "Balika Name",
     "Father Name",
     "Mother Name",
-    "Balika SMVS ID",
-    "Mother SMVS ID",
-    "Father SMVS ID"
+    "Balika ID",
+    "Mother ID",
+    "Father ID"
 ];
 
 // Make header row bold and colored

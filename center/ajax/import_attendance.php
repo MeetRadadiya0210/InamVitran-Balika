@@ -51,9 +51,9 @@ $headers = array_map(function($h) {
 // Find column indices
 $idIndex = array_search('record id', $headers);
 $sourceIndex = array_search('source', $headers);
-$childIdIndex = array_search('balika smvs id', $headers);
-$motherIdIndex = array_search('mother smvs id', $headers);
-$fatherIdIndex = array_search('father smvs id', $headers);
+$childIdIndex = array_search('balika id', $headers);
+$motherIdIndex = array_search('mother id', $headers);
+$fatherIdIndex = array_search('father id', $headers);
 
 if ($idIndex === false || $sourceIndex === false || $childIdIndex === false || $motherIdIndex === false || $fatherIdIndex === false) {
     echo json_encode(['success' => false, 'message' => "Invalid Excel format. Missing required columns. Found headers: " . implode(", ", $headers)]);
