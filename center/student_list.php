@@ -20,7 +20,11 @@ $students = $stmt->fetchAll();
 // Group by standard or mandal
 $groupedStudents = [];
 foreach($students as $s) {
-    $key = ($groupBy === 'mandal') ? ($s['mandal_name'] ?: 'No Mandal') : $s['standard'];
+    $key = ($groupBy === 'mandal') ? trim($s['mandal_name'] ?: 'No Mandal') : trim($s['standard']);
+    
+    // Standardize casing to prevent duplicate sections (e.g. 'Balvatika ' vs 'Balvatika')
+    $key = ucwords(strtolower($key));
+    
     $groupedStudents[$key][] = $s;
 }
 ?>
