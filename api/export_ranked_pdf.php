@@ -100,7 +100,8 @@ foreach($groupedStudents as $std => $stdStudents) {
         $pdf->Cell($w[1], 6, $s['token_number'] ?: '-', 1, 0, 'C');
         $pdf->Cell($w[2], 6, substr($fullName, 0, 40), 1, 0, 'L');
         $pdf->Cell($w[3], 6, substr($groupVal, 0, 25), 1, 0, 'L');
-        $pdf->Cell($w[4], 6, $s['percentage'] . '%', 1, 0, 'C');
+        $display_pct = $s['percentage'] <= 10 ? ($s['percentage'] * 10) : $s['percentage'];
+        $pdf->Cell($w[4], 6, $display_pct . '%', 1, 0, 'C');
         $pdf->Cell($w[5], 6, $s['rank'] ?: '-', 1, 1, 'C');
         $counter++;
     }
