@@ -155,7 +155,7 @@ foreach($students as $s) {
                                         <?php echo $groupBy === 'mandal' ? h($s['standard']) : h($s['mandal_name']); ?>
                                     </span>
                                 </td>
-                                <td style="font-weight: 800; color: #2563eb;"><?php echo h($s['percentage'] <= 10 ? ($s['percentage'] * 10) : $s['percentage']); ?>%</td>
+                                <td style="font-weight: 800; color: #2563eb;"><?php echo h((is_numeric($s['percentage']) && $s['percentage'] > 0 && $s['percentage'] <= 10) ? ((float)$s['percentage'] * 10) : $s['percentage']); ?>%</td>
                                 <td style="font-weight: 700; color: var(--slate);"><?php echo h($s['rank']) ?: '-'; ?></td>
                             </tr>
                             <?php 
