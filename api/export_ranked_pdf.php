@@ -14,13 +14,13 @@ if ($groupBy === 'mandal') {
               FROM forms f 
               JOIN centers c ON f.center_id = c.id
               WHERE f.center_id = ? AND f.status = 'approved' AND f.is_archived = 0
-              ORDER BY f.mandal_name ASC, (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, (CASE WHEN CAST(f.percentage AS DECIMAL(10,2)) <= 10 THEN CAST(f.percentage AS DECIMAL(10,2)) * 10 ELSE CAST(f.percentage AS DECIMAL(10,2)) END) DESC";
+              ORDER BY f.mandal_name ASC, (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, (CASE WHEN CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) <= 10 THEN CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) * 10 ELSE CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) END) DESC";
 } else {
     $query = "SELECT f.*, c.center_name 
               FROM forms f 
               JOIN centers c ON f.center_id = c.id
               WHERE f.center_id = ? AND f.status = 'approved' AND f.is_archived = 0
-              ORDER BY (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, (CASE WHEN CAST(f.percentage AS DECIMAL(10,2)) <= 10 THEN CAST(f.percentage AS DECIMAL(10,2)) * 10 ELSE CAST(f.percentage AS DECIMAL(10,2)) END) DESC";
+              ORDER BY (CASE WHEN f.standard = 'Balvatika' THEN 0 WHEN f.standard = 'Junior KG' THEN 1 WHEN f.standard = 'Senior KG' THEN 2 WHEN f.standard LIKE 'Std %' THEN 10 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) WHEN f.standard LIKE 'Sem %' THEN 30 + CAST(SUBSTRING(f.standard, 5) AS UNSIGNED) ELSE 99 END) ASC, (CASE WHEN CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) <= 10 THEN CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) * 10 ELSE CAST(NULLIF(TRIM(f.percentage), '') AS DECIMAL(10,2)) END) DESC";
 }
 $stmt = $pdo->prepare($query);
 $stmt->execute([$center_id]);
@@ -100,7 +100,7 @@ foreach($groupedStudents as $std => $stdStudents) {
         $pdf->Cell($w[1], 6, $s['token_number'] ?: '-', 1, 0, 'C');
         $pdf->Cell($w[2], 6, substr($fullName, 0, 40), 1, 0, 'L');
         $pdf->Cell($w[3], 6, substr($groupVal, 0, 25), 1, 0, 'L');
-        $display_pct = $s['percentage'] <= 10 ? ($s['percentage'] * 10) : $s['percentage'];
+        $display_pct = (is_numeric($s['percentage']) && $s['percentage'] > 0 && $s['percentage'] <= 10) ? ((float)$s['percentage'] * 10) : $s['percentage'];
         $pdf->Cell($w[4], 6, $display_pct . '%', 1, 0, 'C');
         $pdf->Cell($w[5], 6, $s['rank'] ?: '-', 1, 1, 'C');
         $counter++;
