@@ -155,11 +155,8 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
                                     <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start;">
 
                                         <?php if ($allow_volunteer_card_download): ?>
-                                        <button onclick="showToken('<?php echo (count(explode(' ', trim($f['applicant_name']))) >= 3) ? h($f['applicant_name']) : h($f['applicant_name'] . ' ' . ($f['father_name'] ?? '')); ?>', '<?php echo h($f['standard']); ?>', '<?php echo h($f['token_number']); ?>', '<?php echo h($f['mandal_name'] ?? ''); ?>')" class="action-btn" style="background: #eff6ff; color: #2563eb; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 6px;">
-                                            <i class="fas fa-image"></i> Gift Card
-                                        </button>
-                                        <button onclick="generateCard('<?php echo $f['id']; ?>', '<?php echo h($f['applicant_name']); ?>', '<?php echo h($f['mother_name'] ?? ''); ?>', '<?php echo h($f['father_name'] ?? ''); ?>', '<?php echo h($f['child_member_id'] ?? ''); ?>', '<?php echo h($f['mother_member_id'] ?? ''); ?>', '<?php echo h($f['father_member_id'] ?? ''); ?>', '<?php echo h($f['mandal_name']); ?>')" class="action-btn" style="background: #e0e7ff; color: #4338ca; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 6px;">
-                                            <i class="fas fa-id-card"></i> ID Card
+                                        <button type="button" onclick='generatePatrika(<?php echo htmlspecialchars(json_encode($f["father_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["standard"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["token_number"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["applicant_name"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["child_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["father_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["mother_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($f["mandal_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>)' class="action-btn" style="background: #eff6ff; color: #2563eb; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 6px;">
+                                            <i class="fas fa-image"></i> Digital Patrika
                                         </button>
                                         <?php endif; ?>
                                     </div>
@@ -173,105 +170,147 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
         </div>
     </div>
 
-    <!-- Gift Card Preview Modal -->
-    <div id="qrModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); align-items: center; justify-content: center; backdrop-filter: blur(5px);">
-        <div class="modal-content" style="background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 720px; width: 95%; padding: 1.5rem; border: none; text-align: center; position: relative;">
-            <span onclick="closeQrModal()" style="position: absolute; right: 16px; top: 12px; font-size: 28px; font-weight: bold; color: #94a3b8; cursor: pointer; z-index:10;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#94a3b8'">&times;</span>
 
-            <h3 style="margin: 0 0 1rem 0; color: #1e40af; font-family:'Outfit'; font-size:1.2rem;"><i class="fas fa-gift"></i> Gift Card Preview</h3>
-
-            <!-- Gift Card Preview — landscape 1320×880 ratio = 3:2 -->
-            <div id="printableCard" style="width: 100%; aspect-ratio: 1320/880; background-image: url('../assets/Gift.webp'); background-size: 100% 100%; border-radius: 12px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.15); overflow: hidden; container-type: inline-size; margin-bottom: 0.5rem;">
-
-                <!-- BALIKA NAME -->
-                <div style="position:absolute; top:34.8%; left:41%; width:38%; height:7%; display:flex; align-items:center; overflow:hidden;">
-                    <span id="modalName" style="font-size:2.5cqw; font-weight:600; color:#1a237e; font-family:sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
-                </div>
-
-                <!-- STD -->
-                <div style="position:absolute; top:44%; left:41%; width:17%; height:7%; display:flex; align-items:center; overflow:hidden;">
-                    <span id="modalStd" style="font-size:2.5cqw; font-weight:600; color:#1a237e; font-family:sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
-                </div>
-
-                <!-- SERIAL NO -->
-                <div style="position:absolute; top:52%; left:41%; width:17%; height:7%; display:flex; align-items:center; overflow:hidden;">
-                    <span id="modalToken" style="font-size:2.5cqw; font-weight:600; color:#c21a1a; font-family:'Outfit',sans-serif; letter-spacing:0.1cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
-                </div>
-
-                <!-- MANDAL NAME -->
-                <div style="position:absolute; top:60.8%; left:41%; width:38%; height:7%; display:flex; align-items:center; overflow:hidden;">
-                    <span id="modalMandal" style="font-size:2.5cqw; font-weight:600; color:#1a237e; font-family:sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:block;"></span>
-                </div>
-            </div>
-
-            <div style="display: flex; gap: 12px;">
-                <button onclick="downloadGiftCard()" class="btn" style="flex: 1; background: #1e40af; color: white; font-weight: 600; padding: 12px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; cursor: pointer;">
-                    <i class="fas fa-download"></i> Download JPG
-                </button>
-                <button onclick="closeQrModal()" class="btn" style="flex: 1; background: #e2e8f0; color: #475569; font-weight: 600; padding: 12px; border-radius: 12px; border: none; cursor: pointer;">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
 
     <script>
-        function showToken(name, standard, token, mandal) {
-            document.getElementById('modalName').innerText   = name     || '';
-            document.getElementById('modalStd').innerText    = standard || '';
-            document.getElementById('modalToken').innerText  = token    || '';
-            document.getElementById('modalMandal').innerText = mandal   || '';
-            document.getElementById('qrModal').style.display = 'flex';
-        }
+        // Store patrika data globally for preview
+        let patrikaData = {};
 
-        function closeQrModal() {
-            document.getElementById('qrModal').style.display = 'none';
-        }
-
-        async function downloadGiftCard() {
-            const name = document.getElementById('modalName').innerText || 'Gift_Card';
-            const std = document.getElementById('modalStd').innerText || '';
-            const token = document.getElementById('modalToken').innerText || '';
-            const mandal = document.getElementById('modalMandal').innerText || '';
+        function formatShortName(fullName) {
+            if (!fullName) return '';
+            const words = fullName.trim().split(/\s+/);
             
-            // Add a temporary loading indication
-            const btn = document.querySelector('.fa-download').parentNode;
+            // If only 1 or 2 words, return as is
+            if (words.length <= 2) {
+                return fullName;
+            }
+            
+            // Common middle titles in Gujarat
+            const titles = ["bhai", "kumar", "ben", "ba", "chandra", "sinh", "singh"];
+            const secondWord = words[1].toLowerCase();
+            
+            if (titles.includes(secondWord)) {
+                // If the second word is a title
+                if (words.length > 3) {
+                    return words[0] + ' ' + words[1] + ' ' + words[words.length - 1];
+                } else {
+                    return fullName; 
+                }
+            } else {
+                // Otherwise just keep First Word + Last Word
+                return words[0] + ' ' + words[words.length - 1];
+            }
+        }
+
+        function generatePatrika(fatherName, std, token, childName, childId, fatherId, motherId, mandal) {
+            fatherName = formatShortName(fatherName);
+            
+            patrikaData = { fatherName, std, token, childName, childId, fatherId, motherId, mandal };
+            
+            // Render on screen for preview
+            const container = document.getElementById('cardPreviewContainer');
+            container.innerHTML = getPatrikaHTML(patrikaData);
+            
+            // Open modal
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+<?php
+$patrikaBgUrl = '../assets/Balikamandal.webp';
+if (!file_exists(__DIR__ . '/../assets/Balikamandal.webp')) {
+    $patrikaBgUrl = '../assets/Balikamandal.jpg';
+}
+?>
+        function getPatrikaHTML(d) {
+            // Using a standard A4-like vertical ratio e.g., 1000x1414
+            return `
+                <div style="width: 400px; height: 565.6px; margin: 0 auto; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <div id="tempPatrikaCard" style="width: 1000px; height: 1414px; position: relative; font-family: 'Outfit', sans-serif; transform-origin: top left; transform: scale(0.4); background-color: #fff; overflow: hidden;">
+                        <!-- Background Image (Fix for html2canvas) -->
+                        <img src="<?php echo $patrikaBgUrl; ?>" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;" alt="Background">
+                        
+                        <!-- Vhala Valishri (Father Name) -->
+                        <div style="position:absolute; top:33.2%; left:22%; width:32%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.fatherName}</span>
+                        </div>
+                        
+                        <!-- STD -->
+                        <div style="position:absolute; top:33.2%; left:65%; width:10%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.std}</span>
+                        </div>
+
+                        <!-- SR.N -->
+                        <div style="position:absolute; top:33.2%; left:85%; width:10%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:26px; font-weight:700; color:#c21a1a;">${d.token}</span>
+                        </div>
+
+                        <!-- Vhala Balika (Child Name) -->
+                        <div style="position:absolute; top:36.5%; left:45%; width:45%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.childName}</span>
+                        </div>
+
+                        <!-- Balak Global ID -->
+                        <div style="position:absolute; top:69.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.childId}</span>
+                        </div>
+
+                        <!-- Father Global ID -->
+                        <div style="position:absolute; top:73.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.fatherId}</span>
+                        </div>
+
+                        <!-- Mother Global ID -->
+                        <div style="position:absolute; top:77.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.motherId}</span>
+                        </div>
+
+                        <!-- Bal Mandal Name -->
+                        <div style="position:absolute; top:82.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
+                            <span style="font-size:28px; font-weight:700; color:#1a237e;">${d.mandal}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closePreviewModal() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        async function downloadPatrikaCard(btn, e) {
+            e.preventDefault();
             const originalBtnText = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
-            btn.disabled = true;
+            btn.style.pointerEvents = 'none';
 
-            // Create off-screen container for perfect pixel rendering
+            // Create off-screen container for 1:1 scale rendering
             const container = document.createElement('div');
             container.style.position = 'absolute';
             container.style.left = '-9999px';
             container.style.top = '-9999px';
             
-            container.innerHTML = `
-                <div id="tempGiftCard" style="width: 1320px; height: 880px; background-image: url('../assets/Gift.webp'); background-size: 100% 100%; position: relative;">
-                    <div style="position:absolute; top:34.8%; left: 41%; width:50%; height:7%; display:flex; align-items:center;">
-                        <span style="font-size: 34px; font-weight:700; color:#1a237e; font-family:sans-serif;">${name}</span>
-                    </div>
-                    <div style="position:absolute; top:44%; left:41%; width:20%; height:7%; display:flex; align-items:center;">
-                        <span style="font-size:34px; font-weight:700; color:#1a237e; font-family:sans-serif;">${std}</span>
-                    </div>
-                    <div style="position:absolute; top:52%; left:41%; width:20%; height:7%; display:flex; align-items:center;">
-                        <span style="font-size:34px; font-weight:700; color:#c21a1a; font-family:sans-serif; letter-spacing: 2px;">${token}</span>
-                    </div>
-                    <div style="position:absolute; top:60.8%; left:41%; width:50%; height:7%; display:flex; align-items:center;">
-                        <span style="font-size:34px; font-weight:700; color:#1a237e; font-family:sans-serif;">${mandal}</span>
-                    </div>
-                </div>
-            `;
+            // Insert HTML without scaling transform so html2canvas renders at full size
+            let rawHTML = getPatrikaHTML(patrikaData);
+            rawHTML = rawHTML.replace('transform: scale(0.4);', ''); // Remove scale for export
+            container.innerHTML = rawHTML;
             document.body.appendChild(container);
 
+            // Preload image before capturing to prevent blank background
+            await new Promise((resolve) => {
+                let img = new Image();
+                img.onload = resolve;
+                img.onerror = resolve; // Continue even on error to prevent hanging
+                img.src = '<?php echo $patrikaBgUrl; ?>';
+            });
+
             try {
-                const cardEl = document.getElementById('tempGiftCard');
-                const canvas = await html2canvas(cardEl, { scale: 1, useCORS: true, backgroundColor: null });
+                const cardEl = container.querySelector('#tempPatrikaCard');
+                const canvas = await html2canvas(cardEl, { scale: 2, useCORS: true, backgroundColor: null });
                 const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
                 
                 const link = document.createElement('a');
                 link.href = dataUrl;
-                link.download = `GiftCard_${name.replace(/\s+/g, '_')}.jpg`;
+                link.download = `DigitalPatrika_${patrikaData.childName.replace(/\s+/g, '_')}.jpg`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -281,7 +320,7 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
             } finally {
                 document.body.removeChild(container);
                 btn.innerHTML = originalBtnText;
-                btn.disabled = false;
+                btn.style.pointerEvents = 'auto';
             }
         }
     </script>
@@ -298,7 +337,7 @@ $allow_volunteer_card_download = $centerQuery->fetchColumn() == '1';
                     <!-- Generated Canvas will be appended here -->
                 </div>
                 <div style="margin-top: 20px; text-align: center;">
-                    <a id="downloadCardLink" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <a id="downloadCardLink" onclick="downloadPatrikaCard(this, event)" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
                         <i class="fas fa-download"></i> Download Card
                     </a>
                 </div>
