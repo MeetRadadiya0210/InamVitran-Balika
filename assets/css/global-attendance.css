@@ -213,8 +213,8 @@
 .inline-id-input:focus {
     outline: none;
     background: #ffffff;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
 }
 .inline-id-input.saved-success {
     border-color: #10b981 !important;

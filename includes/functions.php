@@ -161,3 +161,52 @@ function jsonResponse($success, $message = '', $data = []) {
     echo json_encode($response);
     exit;
 }
+
+// ── Dynamic Center-Specific Patrika Background Image Helper ──
+function getPatrikaBgUrl($pdo, $center_id = null, $defaultName = 'Balikamandal') {
+    if (!$center_id && isset($_SESSION['center_id'])) {
+        $center_id = $_SESSION['center_id'];
+    } elseif (!$center_id && isset($_SESSION['role']) && $_SESSION['role'] === 'center' && isset($_SESSION['user_id'])) {
+        $center_id = $_SESSION['user_id'];
+    }
+
+    $center_name = '';
+    if ($center_id && $pdo) {
+        try {
+            $stmt = $pdo->prepare("SELECT center_name FROM centers WHERE id = ?");
+            $stmt->execute([$center_id]);
+            $center_name = trim($stmt->fetchColumn() ?: '');
+        } catch (Exception $e) {}
+    }
+
+    $possibleExtensions = ['webp', 'jpg', 'jpeg', 'png'];
+    $assetsDir = __DIR__ . '/../assets/';
+
+    if ($center_name !== '') {
+        $sanitizedCenterName = trim(preg_replace('/(?:\s+Center|\s+Mandal)$/i', '', $center_name));
+        $candidates = array_unique([
+            $center_name,
+            $sanitizedCenterName,
+            strtolower($center_name),
+            strtolower($sanitizedCenterName),
+            ucfirst(strtolower($sanitizedCenterName))
+        ]);
+
+        foreach ($candidates as $candidate) {
+            if (empty($candidate)) continue;
+            foreach ($possibleExtensions as $ext) {
+                if (file_exists($assetsDir . $candidate . '.' . $ext)) {
+                    return '../assets/' . $candidate . '.' . $ext;
+                }
+            }
+        }
+    }
+
+    foreach ($possibleExtensions as $ext) {
+        if (file_exists($assetsDir . $defaultName . '.' . $ext)) {
+            return '../assets/' . $defaultName . '.' . $ext;
+        }
+    }
+
+    return '../assets/' . $defaultName . '.webp';
+}

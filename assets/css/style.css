@@ -5,11 +5,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    /* Brand Colors */
+    /* Brand Colors (Matches Landing Page 100%) */
     --primary: #f59e0b; /* Divine Golden Amber */
     --primary-dark: #d97706;
     --primary-glow: rgba(245, 158, 11, 0.3);
-    --accent: #7c3aed; /* Vibrant Purple-Indigo */
+    --accent: #7c3aed; /* Purple-Indigo */
     --accent-dark: #5b21b6;
     --accent-glow: rgba(124, 58, 237, 0.2);
     

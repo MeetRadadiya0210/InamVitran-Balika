@@ -768,10 +768,7 @@ $records = $stmt->fetchAll();
         }
 
 <?php
-$patrikaBgUrl = '../assets/Balikamandal.webp';
-if (!file_exists(__DIR__ . '/../assets/Balikamandal.webp')) {
-    $patrikaBgUrl = '../assets/Balikamandal.jpg';
-}
+$patrikaBgUrl = getPatrikaBgUrl($pdo, $center_id ?? null, 'Balikamandal');
 ?>
         function getPatrikaHTML(d) {
             // Using a standard A4-like vertical ratio e.g., 1000x1414
