@@ -361,7 +361,7 @@ $records = $stmt->fetchAll();
                                         </span>
                                         <?php if ($details['status'] === 'approved'): ?>
                                             <div style="margin-top: 15px; text-align: center;">
-                                                      <button type="button" onclick='generatePatrika(<?php echo htmlspecialchars(json_encode($details["father_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["standard"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["token_number"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["applicant_name"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["child_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["father_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["mother_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["mandal_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>)' class="btn" style="background: var(--primary); color: white; padding: 10px 20px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                                                      <button type="button" onclick='generatePatrika(<?php echo htmlspecialchars(json_encode($details["father_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["standard"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["id"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["applicant_name"]), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["child_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["father_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["mother_member_id"] ?? ""), ENT_QUOTES, "UTF-8"); ?>, <?php echo htmlspecialchars(json_encode($details["mandal_name"] ?? ""), ENT_QUOTES, "UTF-8"); ?>)' class="btn" style="background: var(--primary); color: white; padding: 10px 20px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
                                                           <i class="fas fa-image"></i> Digital Patrika
                                                       </button>
                                             </div>
@@ -783,42 +783,42 @@ if (!file_exists(__DIR__ . '/../assets/Balikamandal.webp')) {
                         
                         <!-- Vhala Valishri (Father Name) -->
                         <div style="position:absolute; top:33.2%; left:22%; width:32%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.fatherName}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:26px; font-weight:700; color:#1a237e;">${d.fatherName}</span>
                         </div>
                         
                         <!-- STD -->
                         <div style="position:absolute; top:33.2%; left:65%; width:10%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.std}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:26px; font-weight:700; color:#1a237e;">${d.std}</span>
                         </div>
 
                         <!-- SR.N -->
                         <div style="position:absolute; top:33.2%; left:85%; width:10%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:26px; font-weight:700; color:#c21a1a;">${d.token}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:26px; font-weight:700; color:#c21a1a;">${d.token}</span>
                         </div>
 
                         <!-- Vhala Balak (Child Name) -->
                         <div style="position:absolute; top:36.5%; left:45%; width:45%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:26px; font-weight:700; color:#1a237e;">${d.childName}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:26px; font-weight:700; color:#1a237e;">${d.childName}</span>
                         </div>
 
                         <!-- Balak Global ID -->
                         <div style="position:absolute; top:69.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.childId}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:24px; font-weight:600; color:#1a237e;">${d.childId}</span>
                         </div>
 
                         <!-- Father Global ID -->
                         <div style="position:absolute; top:73.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.fatherId}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:24px; font-weight:600; color:#1a237e;">${d.fatherId}</span>
                         </div>
 
                         <!-- Mother Global ID -->
                         <div style="position:absolute; top:77.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:24px; font-weight:600; color:#1a237e;">${d.motherId}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:24px; font-weight:600; color:#1a237e;">${d.motherId}</span>
                         </div>
 
                         <!-- Bal Mandal Name -->
                         <div style="position:absolute; top:82.5%; left:33%; width:60%; height:3%; display:flex; align-items:center; z-index: 1;">
-                            <span style="font-size:28px; font-weight:700; color:#1a237e;">${d.mandal}</span>
+                            <span style="font-family: 'Outfit', sans-serif; font-size:28px; font-weight:700; color:#1a237e;">${d.mandal}</span>
                         </div>
                     </div>
                 </div>

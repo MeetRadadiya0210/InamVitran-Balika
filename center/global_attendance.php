@@ -169,11 +169,11 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
                 <button class="modal-close" onclick="closePreviewModal()"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body" style="text-align: center; background: #f8fafc; overflow: auto; max-height: 80vh;">
-                <div id="cardPreviewContainer" style="display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; transform: scale(0.9); transform-origin: top center;">
+                <div id="cardPreviewContainer" style="display: block; width: 100%; border-radius: 8px; overflow: hidden;">
                     <!-- Generated Canvas will be appended here -->
                 </div>
                 <div style="margin-top: 20px; text-align: center;">
-                    <a id="downloadCardLink" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <a id="downloadCardLink" onclick="downloadPatrikaCard(this, event)" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
                         <i class="fas fa-download"></i> Download Card
                     </a>
                 </div>
@@ -213,8 +213,15 @@ $attendanceToggle = (bool)$settingQuery->fetchColumn();
     </div>
 
     <!-- Hidden HTML2Canvas Settings -->
+    <?php
+    $patrikaBgUrl = '../assets/Balikamandal.webp';
+    if (!file_exists(__DIR__ . '/../assets/Balikamandal.webp')) {
+        $patrikaBgUrl = '../assets/Balikamandal.jpg';
+    }
+    ?>
     <script>
         const CARD_GENERATION_ENABLED = <?php echo $attendanceToggle ? 'true' : 'false'; ?>;
+        const PATRIKA_BG_URL = '<?php echo $patrikaBgUrl; ?>';
     </script>
     <script defer src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script>const CENTER_ID = <?php echo $center_id; ?>;</script>

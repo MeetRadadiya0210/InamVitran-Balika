@@ -195,3 +195,33 @@
     background: #fef9c3;
     color: #854d0e;
 }
+
+/* Inline ID Input Styling */
+.inline-id-input {
+    width: 100px;
+    padding: 6px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+}
+.inline-id-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+.inline-id-input.saved-success {
+    border-color: #10b981 !important;
+    background-color: #ecfdf5 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+}
+.inline-id-input.saving {
+    border-color: #f59e0b !important;
+    background-color: #fffbeb !important;
+}

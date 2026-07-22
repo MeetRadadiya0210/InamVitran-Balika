@@ -31,12 +31,12 @@ try {
     }
     
     $baseQuery = "
-        SELECT f.id as record_id, 'form' as source, f.mandal_name, v.full_name as volunteer_name, f.applicant_name as child_name, f.mother_name, f.father_name, f.child_member_id as child_smvs_id, f.mother_member_id as mother_smvs_id, f.father_member_id as father_smvs_id, f.status
+        SELECT f.id as record_id, 'form' as source, f.mandal_name, v.full_name as volunteer_name, f.applicant_name as child_name, f.mother_name, f.father_name, f.child_member_id as child_smvs_id, f.mother_member_id as mother_smvs_id, f.father_member_id as father_smvs_id, f.status, f.standard as std, f.token_number as token, f.standard, f.token_number
         FROM forms f
         LEFT JOIN volunteers v ON f.volunteer_id = v.id
         WHERE f.status = 'approved' AND f.center_id = ?
         UNION
-        SELECT ga.id as record_id, 'manual' as source, ga.mandal_name, v.full_name as volunteer_name, ga.child_name, ga.mother_name, ga.father_name, ga.child_smvs_id, ga.mother_smvs_id, ga.father_smvs_id, 'approved' as status
+        SELECT ga.id as record_id, 'manual' as source, ga.mandal_name, v.full_name as volunteer_name, ga.child_name, ga.mother_name, ga.father_name, ga.child_smvs_id, ga.mother_smvs_id, ga.father_smvs_id, 'approved' as status, '' as std, '' as token, '' as standard, '' as token_number
         FROM global_attendance ga
         LEFT JOIN volunteers v ON ga.volunteer_id = v.id
         WHERE ga.center_id = ?
