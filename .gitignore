@@ -1,0 +1,25 @@
+# Database Config with Real Passwords
+config/db.php
+
+# Installation Lock & System Cache Files
+config/.installed_db
+config/.installed_index
+config/.installed*
+
+# Environment & Log Files
+.env
+.env.*
+*.log
+*.tmp
+matched_logs.txt
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Scratch & Temporary Scripts
+scratch/
+tmp/
+backups/
